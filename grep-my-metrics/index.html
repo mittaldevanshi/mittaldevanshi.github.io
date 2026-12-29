@@ -22,6 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',syst
 header{padding:10px 16px;border-bottom:1px dashed var(--line);display:grid;gap:8px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px 16px}
 h1{font-size:clamp(19px,3vw,34px);line-height:1.02;margin:0;letter-spacing:-.045em;font-weight:700}
+#intro{margin:8px 0 0;max-width:76ch;line-height:1.4;color:var(--soft)}
 .brand{margin:0 0 4px;font:700 14px/1.2 'Space Mono',monospace;color:light-dark(var(--d),var(--n))}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 #areas{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:3px 16px;scrollbar-width:none}#areas button{flex:none}
@@ -62,7 +63,7 @@ small{display:block;font:400 11px/1.1 'Space Mono',monospace}.own{border-block:1
 #pane footer{padding-top:4px;font-size:13px}#pane footer a{color:inherit}
 form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}#pane :is(input,select,textarea){background:var(--bg);color:var(--ink);font-weight:400;width:100%}
 [hidden]{display:none!important}
-@media(max-width:560px){.top{flex-wrap:wrap}h1{font-size:21px}#pane small{display:none}.tools button,.tools select{padding:6px 9px;font-size:13px}}
+@media(max-width:560px){#intro{font-size:15px}body.going #intro{display:none}.top{flex-wrap:wrap}h1{font-size:21px}#pane small{display:none}.tools button,.tools select{padding:6px 9px;font-size:13px}}
 @media(min-width:760px){
 body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(290px,32%,400px)}
 header{grid-column:1/-1;padding:16px 24px 12px;gap:12px}#areas{margin:0 -24px;padding:3px 24px;flex-wrap:wrap}
@@ -76,7 +77,7 @@ header{grid-column:1/-1;padding:16px 24px 12px;gap:12px}#areas{margin:0 -24px;pa
 </style>
 </head>
 <body>
-<header><div class="top"><div><p class="brand">Grep My Metrics</p><h1>What are you focusing on this quarter?</h1></div><div class="row tools"><select id="tohelp" aria-label="How many hints to show"><option value="0">Hints: none</option><option value="1" selected>Hints: some</option><option value="2">Hints: all</option></select><button id="towho" aria-pressed="false">Stakeholders</button><button id="toadd">Add yours</button></div></div>
+<header><div class="top"><div><p class="brand">Grep My Metrics</p><h1>What are you focusing on this quarter?</h1><p id="intro">Imagine you work at Greptile and need to decide which metrics to focus on this quarter. Pick up to three focus areas, then drag each block into the box where it belongs.</p></div><div class="row tools"><select id="tohelp" aria-label="How many hints to show"><option value="0">Hints: none</option><option value="1" selected>Hints: some</option><option value="2">Hints: all</option></select><button id="towho" aria-pressed="false">Stakeholders</button><button id="toadd">Add yours</button></div></div>
 <div class="bar"><div id="areas" role="group" aria-label="Focus areas, choose up to three"></div><div id="key"><span><i class="m y"></i>Measurable</span><span><i class="m p"></i>Partly</span><span><i class="m h"></i>Hard to measure</span></div></div></header>
 <main id="stage"><div id="board" role="group" aria-label="Your plan"></div><canvas id="cv" tabindex="0" role="application" aria-label="Metric blocks. Use the left and right arrow keys to move between them. The definition appears in the next pane, with a button to add it to your plan."></canvas></main>
 <aside id="pane" class="O"><div id="body" aria-live="polite"></div><div id="kinds" role="group" aria-label="What each kind means. Press to highlight those blocks"></div><footer>Metrics for an AI code reviewer. Fan project by <a href="https://devanshimittal.com">Devanshi Mittal</a>. Not made by or affiliated with Greptile.</footer></aside>
@@ -463,7 +464,7 @@ function board(){
 function bars(){
  document.querySelectorAll('#areas button').forEach(b=>{const on=S.areas.includes(b.dataset.area);b.setAttribute('aria-pressed',on);b.disabled=!on&&S.areas.length>=MAX});
  document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
- $('tohelp').value=S.help;document.body.dataset.help=S.help;
+ $('tohelp').value=S.help;document.body.dataset.help=S.help;document.body.classList.toggle('going',S.areas.length>0);
  $('towho').setAttribute('aria-pressed',S.who);
 }
 function update(){bars();board();pane();sync()}
