@@ -40,7 +40,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .col .fh{min-height:32px;font-weight:700;font-size:13px}.col .fh.on{background:var(--ink);color:var(--card);border:0}.col.act .fh.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--n)}
 .col .on:not(.fh){background:var(--c);color:var(--k);border:0;font-weight:700}
 .col .sel{outline:3px solid var(--ink)}.col>.hot{border-color:var(--ink);color:var(--ink);border-style:solid;background:var(--card)}.col>.hot.on{color:var(--k);background:var(--c)}
-.col>.bad{animation:no .6s}@keyframes no{0%,60%{background:#d3202a;color:#fff;border-color:#d3202a}15%,45%{transform:translateX(-6px)}30%,60%{transform:translateX(6px)}}
+.col>.on.miss{background:#d3202a;color:#fff;box-shadow:none}.col>.bad{animation:no .6s}@keyframes no{0%,60%{background:#d3202a;color:#fff;border-color:#d3202a}15%,45%{transform:translateX(-6px)}30%,60%{transform:translateX(6px)}}
 .col .S.on{box-shadow:inset 0 0 0 1.5px var(--k)}.col .fh.on{cursor:pointer}
 .m{display:inline-block;width:.68em;height:.68em;border:1.5px solid currentColor;border-radius:50%;margin-inline-end:.4em;vertical-align:-.02em}.m.y{background:currentColor}.m.p{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 small{display:block;font:400 11px/1.1 'Space Mono',monospace}.own{border-block:1.5px dashed currentColor;padding-block:8px}.tools [aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -124,7 +124,7 @@ const LIB={
  "PR coverage":["How much of a team’s code actually gets reviewed.", "Pull requests reviewed ÷ pull requests eligible for review", "It shows how much room is left to grow in each company.", "y", "Product", "Customer Success", ""],
  "Active developers":["How many people act on reviews.", "Developers who fixed or replied to a comment this week ÷ developers who opened a pull request", "A few heavy users can hide a team that does not care.", "p", "Product", "Customer Success", "You have to work out whether a code change really answered the comment, so check a sample by hand."],
  "Repo rollout":["How many projects have reviews switched on.", "Repositories with reviews on ÷ all active repositories", "One team’s success should spread to the next.", "y", "Customer Success", "Product", ""],
- "PRs flagged":["Pull requests where the AI found something to say.", "Pull requests with at least one comment ÷ pull requests reviewed", "Higher is not always better. Split it by bug severity to see what it is finding.", "y", "Product", "AI Research", ""],
+ "PRs flagged":["Pull requests where the AI found something to say.", "Pull requests with at least one comment ÷ pull requests reviewed", "Developers can only act on a review that says something. Higher is not always better, so split it by bug severity.", "y", "Product", "AI Research", ""],
  "Requested reviews":["How often developers ask for a review themselves.", "Reviews a developer asked for by tagging the bot ÷ all reviews", "It is the clearest sign that someone wants to use it.", "y", "Product", "Customer Success", ""],
  "Merge time saved":["How much faster code gets merged.", "Median hours from open to merge before the tool − median hours now", "This is what customers notice and tell others about.", "p", "Product", "Customer Success, Sales", "Other things change too, so compare with teams that do not have it yet."],
  "Review time":["How long a developer waits for the review.", "Median and 90th percentile minutes from opening a pull request to getting the review", "A slow review holds up the merge.", "y", "Engineering", "Product", ""],
@@ -159,6 +159,7 @@ const LIB={
  "Margin":["What is left after paying to run the reviews.", "Spend − cost of running the reviews, also shown as a share of spend", "Every review costs money to run, even when it finds nothing.", "y", "Finance", "Engineering, Leadership", ""],
  "Fixes per quarter":["What customers get for their money.", "Comments fixed before merge in the quarter, in total and per customer", "Spend that grows without fixes will not survive the next renewal.", "p", "Product", "Customer Success", "You have to work out whether a code change really answered the comment, so check a sample by hand."],
  "Cost per fixed comment":["What it costs us to produce one fix. Lower is better.", "Cost of running the reviews ÷ comments fixed before merge", "It shows whether the AI is getting more efficient.", "p", "Finance", "Engineering, AI Research", "You have to work out whether a code change really answered the comment, so check a sample by hand."],
+ "Cost per review":["What it costs us to run one review. Lower is better.", "Cost of running the reviews ÷ pull requests reviewed", "Small savings add up quickly when every pull request gets a review.", "y", "Engineering", "Finance", ""],
  "Cross-sell":["Customers using more than one of our products.", "Customers using 2 or more products ÷ all customers", "Customers who rely on more products spend more and tend to stay.", "y", "Sales", "Product", ""],
  "Upsell":["Customers who moved up to something bigger.", "Customers who moved to a deeper tier or a bigger contract this quarter ÷ all customers", "People pay more when the better review is clearly better.", "y", "Sales", "Customer Success", ""],
  "Auto-merge share":["Code merged with only the AI’s approval.", "Pull requests merged with only the AI’s approval ÷ all pull requests merged", "It shows that customers trust it enough to let go.", "y", "Product", "AI Research, Leadership", ""],
@@ -188,17 +189,17 @@ const AREAS={
  "Adoption":[["Daily PRs reviewed", "Team rollout", "Repeat developers"], ["PR coverage", "Active developers", "Repo rollout", "PRs flagged", "Requested reviews", "Merge time saved"], ["Review time", "Repos switched off", "Failed reviews", "Stale PR rate"], ["Company size", "Industry", "PR author", "Code language"]],
  "Quality":[["Issues found (recall)", "Right comments (precision)", "Critical fix rate"], ["Deep review share", "Context coverage", "Comments with proof", "Custom rules", "Severity accuracy", "Clear comments", "Ready-made fixes", "First-try fixes", "Comments per PR"], ["Issues missed", "Ignored comments", "Rejected comments", "Quick reverts", "Reviews per PR"], ["Bug severity", "PR author", "Code language", "Review tier"]],
  "Retention":[["Contract renewal rate", "Revenue churn", "Customers getting value"], ["Return on spend", "Pricing pressure", "Merge time saved", "Team rollout", "Repeat developers", "Critical fix rate", "Custom rules", "Daily PRs reviewed"], ["Usage drops", "Repos switched off", "Second reviewer"], ["Contract size", "Industry", "Hosting need", "Customer age"]],
- "Monetization":[["Spend per quarter", "Margin"], ["Fixes per quarter", "Cost per fixed comment", "Team rollout", "Cross-sell", "Upsell", "Return on spend"], ["Critical fix rate", "Usage drops", "Pricing pressure"], ["Contract size", "Review tier", "Industry", "PR author"]],
+ "Monetization":[["Spend per quarter", "Margin"], ["Fixes per quarter", "Cost per fixed comment", "Cost per review", "Team rollout", "Cross-sell", "Upsell", "Return on spend"], ["Critical fix rate", "Usage drops", "Pricing pressure"], ["Contract size", "Review tier", "Industry", "PR author"]],
  "Trust":[["Auto-merge share", "Safe merges"], ["Right comments (precision)", "Issues found (recall)", "Comments with proof", "Score accuracy", "Helpful rating"], ["Ignored warnings", "Quick reverts"], ["Change risk", "Industry", "PR author"]]
 };
-/* metrics that may also be used as another kind within the same focus */
-const ALSO={"Activated customers": "D", "Issues found (recall)": "D", "Right comments (precision)": "D"};
+/* metrics that may also be used as other kinds within the same focus: D driver, G guardrail */
+const ALSO={"Activated customers": "D", "Issues found (recall)": "G", "Right comments (precision)": "DG"};
 /* for each north star: its strength, the guardrail that suits it best, the risk that guardrail covers, and an optional caution */
 const STARS={
  "Qualified leads":["It counts only leads that could really buy, so it is hard to inflate.", "Early churn", "A looser idea of “qualified” would raise it and bring in customers who leave."],
  "Lead conversion":["It rewards finding the right leads, not just more of them.", "Cost per customer", "It can improve while each customer gets more expensive to win."],
  "First-fix customers":["It shows new customers getting something useful, not just getting set up.", "Early noise", "One good catch can hide a lot of unhelpful comments."],
- "Activated customers":["It counts everyone who signed, including those who never started.", "Stalled customers", "Customers who miss the first 14 days are easy to forget about.", "It shows the product is running, not that it is useful. First-fix customers goes one step further."],
+ "Activated customers":["It counts everyone who signed, including those who never started.", "Early noise", "Rushing customers through setup can leave them with a bad first impression.", "It shows the product is running, not that it is useful. First-fix customers goes one step further."],
  "Daily PRs reviewed":["It is easy to explain and you can see it every day.", "Repos switched off", "The total can rise while some teams give up.", "It measures activity, not value."],
  "Team rollout":["It shows the product spreading beyond the people who bought it.", "Repos switched off", "Wide use will not last if teams are quietly turning it off."],
  "Repeat developers":["It counts people who come back, not people who tried it once.", "Stale PR rate", "Developers can reply to comments without ever finishing the work."],
@@ -250,10 +251,46 @@ const MOVES={
  "Critical fix rate":["Contract renewal rate", "Revenue churn", "Customers getting value"],
  "Fixes per quarter":["Spend per quarter"],
  "Cost per fixed comment":["Margin"],
+ "Cost per review":["Margin"],
  "Cross-sell":["Spend per quarter"],
  "Upsell":["Spend per quarter"],
  "Score accuracy":["Auto-merge share", "Safe merges"],
  "Helpful rating":["Auto-merge share"]
+};
+/* what each guardrail protects against, for each north star it fits. No entry means it does not fit and turns red */
+const GUARDS={
+ "Acquisition":{
+  "Early churn":{"Qualified leads":"A looser idea of “qualified” would bring in customers who leave.","Lead conversion":"Pushing hard to close can sign companies that soon leave."},
+  "Cost per customer":{"Qualified leads":"You can always buy more leads, at a price.","Lead conversion":"Conversion can improve while each customer gets more expensive to win."},
+  "Time to conversion":{"Lead conversion":"Extra demos and longer trials can win more deals but slow each one down."}},
+ "Activation":{
+  "Early noise":{"First-fix customers":"One good catch can hide a lot of unhelpful comments.","Activated customers":"Rushing customers through setup can leave them with a bad first impression."},
+  "Setup errors":{"First-fix customers":"A faster start should not mean a less reliable one.","Activated customers":"Shortening setup should not make it break more often."},
+  "Stalled customers":{"First-fix customers":"The rate can rise while some customers never get started."}},
+ "Adoption":{
+  "Repos switched off":{"Daily PRs reviewed":"The total can rise while some teams give up.","Team rollout":"Wide use will not last if teams are quietly turning it off.","Repeat developers":"The developers who stay can look loyal while whole projects leave."},
+  "Review time":{"Daily PRs reviewed":"More reviews can mean a longer wait for each one."},
+  "Failed reviews":{"Daily PRs reviewed":"More reviews put more load on the system.","Team rollout":"Adding more teams puts more load on the system."},
+  "Stale PR rate":{"Repeat developers":"Developers can reply to comments without ever finishing the work."}},
+ "Quality":{
+  "Ignored comments":{"Issues found (recall)":"The easiest way to find more issues is to comment on everything."},
+  "Rejected comments":{"Issues found (recall)":"Casting a wider net can bring in more wrong comments."},
+  "Right comments (precision)":{"Issues found (recall)":"Precision and recall pull against each other, so you can’t improve one by quietly hurting the other."},
+  "Issues found (recall)":{"Right comments (precision)":"Precision and recall pull against each other, so you can’t improve one by quietly hurting the other."},
+  "Issues missed":{"Right comments (precision)":"An AI that rarely comments can look perfect.","Critical fix rate":"The fix rate says nothing about critical bugs the AI never flagged."},
+  "Quick reverts":{"Right comments (precision)":"An AI that stays quiet can let bad code through.","Critical fix rate":"A rushed fix can break something else."},
+  "Reviews per PR":{"Issues found (recall)":"More issues found can mean more rounds before merging.","Critical fix rate":"Pushing for every fix can trap developers in extra rounds."}},
+ "Retention":{
+  "Usage drops":{"Contract renewal rate":"Customers stop using a product long before the renewal date.","Revenue churn":"By the time revenue is lost, it is too late to act.","Customers getting value":"One important fix counts for a month, even if usage is falling."},
+  "Repos switched off":{"Contract renewal rate":"A customer can renew while turning reviews off in some projects.","Revenue churn":"Revenue can hold until the contract ends, even as projects leave.","Customers getting value":"One important fix can hide the projects that turned reviews off."},
+  "Second reviewer":{"Contract renewal rate":"A customer can renew once while testing your replacement.","Revenue churn":"Customers often test a replacement before they stop paying.","Customers getting value":"Customers can get value from you and still be testing a competitor."}},
+ "Monetization":{
+  "Pricing pressure":{"Spend per quarter":"Spend can climb while customers start looking for ways to cut it.","Margin":"Raising prices lifts margin until customers push back."},
+  "Critical fix rate":{"Spend per quarter":"Customers will not keep paying more for reviews that stop helping.","Margin":"The easiest way to raise margin is a cheaper model, and quality may pay for it."},
+  "Usage drops":{"Spend per quarter":"A few big customers can lift spend while others fade away.","Margin":"Cheaper reviews can quietly drive customers away."}},
+ "Trust":{
+  "Quick reverts":{"Auto-merge share":"More auto-merging is only good if the code holds up."},
+  "Ignored warnings":{"Auto-merge share":"More hands-off merging should not mean serious warnings get skipped.","Safe merges":"Merges can look safe while serious warnings are being skipped."}}
 };
 const WHO=[...new Set(Object.values(LIB).map(x=>x[4]))].sort();
 const RECALL="Issues found (recall)",PRECISION="Right comments (precision)";
@@ -272,8 +309,14 @@ const find=(name,area)=>EVERY().find(m=>m.name===name&&m.area===area);
 const plan=a=>{const x=S.plan[a]??={N:[],D:[],G:[],S:[]};for(const k in KINDS)x[k]=(x[k]??=[]).filter(n=>find(n,a));return x};
 const boxOf=m=>Object.keys(KINDS).find(k=>plan(m.area)[k].includes(m.name));
 const placed=m=>!!boxOf(m);
-const okBox=(m,k)=>m.k===k||m.also===k;
+const okBox=(m,k)=>m.k===k||(m.also||'').includes(k);
 const missing=a=>Object.keys(KINDS).filter(k=>!plan(a)[k].length);
+/* a driver has to move the chosen north star, and a guardrail has to protect it. Your own metrics always fit */
+const fits=(name,k,a)=>{const n=plan(a).N[0],m=find(name,a);if(!n||!m||m.own||find(n,a).own)return true;
+ return k==='D'?!!MOVES[name]?.includes(n):k==='G'?!!GUARDS[a][name]?.[n]:true};
+const misfits=a=>['D','G'].flatMap(k=>plan(a)[k].filter(n=>!fits(n,k,a)).map(name=>({name,k})));
+const why=(name,k,a)=>`${name}: not a ${k==='D'?'driver of':'guardrail for'} ${plan(a).N[0]}`;
+const done=a=>!missing(a).length&&!misfits(a).length;
 const slim=()=>W<560;
 /* each focus has its own lane of blocks under the plan. Phones have room for one lane, so they show the active focus */
 const lanes=()=>slim()&&active?[active]:S.areas;
@@ -367,7 +410,7 @@ cv.addEventListener('pointermove',e=>{const p=at(e);
  if(held&&Math.hypot(p.x-held.x,p.y-held.y)>8){const {m,area}=held;held=null;active=area;unplace(m);const c=cubes.find(c=>c.m===m);if(!c)return;Body.setPosition(c.b,p);Body.setAngle(c.b,0);drag={c,...p,x0:p.x,y0:p.y,far:false}}
  if(!drag){hover=e.pointerType==='mouse'?pick(p)||null:null;cv.style.cursor=hover||under(e,'[data-m],.fh.on')?'grab':'default';return}
  drag.x=p.x;drag.y=p.y;cv.style.cursor='grabbing';
- if(!drag.far&&Math.hypot(p.x-drag.x0,p.y-drag.y0)>8){drag.far=true;const m=drag.c.m;if(S.help>1)document.querySelectorAll('[data-box]').forEach(el=>{const a=S.areas[+el.parentNode.dataset.i];el.classList.toggle('hot',!!a&&!!find(m.name,a)&&okBox(find(m.name,a),el.dataset.box))})}});
+ if(!drag.far&&Math.hypot(p.x-drag.x0,p.y-drag.y0)>8){drag.far=true;const m=drag.c.m;if(S.help>1)document.querySelectorAll('[data-box]').forEach(el=>{const a=S.areas[+el.parentNode.dataset.i];el.classList.toggle('hot',!!a&&!!find(m.name,a)&&okBox(find(m.name,a),el.dataset.box)&&fits(m.name,el.dataset.box,a))})}});
 cv.addEventListener('pointerup',e=>{const d=drag,h=held;drag=held=null;cv.style.cursor='grab';
  document.querySelectorAll('.hot').forEach(x=>x.classList.remove('hot'));
  if(h){active=h.area;return tap(h.m)}if(!d)return;const m=d.c.m;if(!d.far)return tap(m);
@@ -375,21 +418,22 @@ cv.addEventListener('pointerup',e=>{const d=drag,h=held;drag=held=null;cv.style.
  /* a metric shared by two focuses can be dropped in either one, where it may play a different role */
  const mine=a&&find(m.name,a);
  if(mine&&!k&&S.help<2){sel=mine;S.draft=review=null;note='Drop it in one of the boxes below the title.';pane();return}
- if(mine&&(!k||okBox(mine,k))){active=a;place(mine,k||mine.k);return}
+ if(mine&&(!k||okBox(mine,k))&&fits(m.name,k||mine.k,a)){active=a;place(mine,k||mine.k);return}
  reject(m,a,k,box?[box]:[...col.children],d.c)});
 /* wrong box: flash it red, turn the block red and let it fall back to its lane */
 function reject(m,a,k,boxes,c){
- sel=m;S.draft=review=null;const mine=a&&find(m.name,a),one=mine&&KINDS[mine.k].one.toLowerCase();
- note=!a?'Pick a focus for this column first.':S.help<2?'Not quite. Try another box, or choose more hints.':!mine?`Wrong focus: put ${m.name} under ${m.area}.`:`${m.name} is a ${one} for ${a.toLowerCase()}, so it goes in a ${one} box.`;pane();
+ const kk=k||(a&&find(m.name,a)?.k),off=a&&find(m.name,a)&&okBox(find(m.name,a),kk)&&!fits(m.name,kk,a);sel=m;S.draft=review=null;const mine=a&&find(m.name,a),one=mine&&KINDS[mine.k].one.toLowerCase();
+ note=!a?'Pick a focus for this column first.':S.help<2?'Not quite. Try another box, or choose more hints.':!mine?`Wrong focus: put ${m.name} under ${m.area}.`:`${m.name} is a ${one} for ${a.toLowerCase()}, so it goes in a ${one} box.`;if(off)note=why(m.name,kk,a)+'.';pane();
  boxes.forEach(x=>{x.classList.add('bad');x.addEventListener('animationend',()=>x.classList.remove('bad'),{once:true})});
  if(c){c.bad=performance.now();Body.setVelocity(c.b,{x:(Math.random()-.5)*5,y:-3});Body.setAngularVelocity(c.b,(Math.random()-.5)*.25)}
 }
-function guess(k){if(okBox(sel,k)){place(sel,k);return}
+function guess(k){if(okBox(sel,k)&&fits(sel.name,k,sel.area)){place(sel,k);return}
  reject(sel,sel.area,k,[...document.querySelectorAll(`.col[data-i="${S.areas.indexOf(sel.area)}"] [data-box="${k}"]`)],cubes.find(c=>c.m===sel))}
 cv.addEventListener('pointerleave',()=>hover=null);
 cv.addEventListener('pointercancel',()=>{drag=held=null});
 function place(m,k=m.k){active=m.area;const p=plan(active);for(const x in KINDS)p[x]=p[x].filter(n=>n!==m.name);if(p[k].length>=CAP[k])p[k].shift();p[k].push(m.name);
- sel=m;S.draft=null;review=missing(active).length?null:active;if(S.help<2)note='That’s right.';update()}
+ sel=m;S.draft=null;review=done(active)?active:null;const off=misfits(active).length;
+ note=off?`${off>1?'The metrics':'The metric'} in red ${off>1?'don’t':'doesn’t'} fit this north star.`:S.help>1?'':!p.N.length&&(k==='D'||k==='G')?'Right box. Choose a north star to check that it fits.':'That’s right.';update()}
 function unplace(m){const p=plan(m.area);for(const x in KINDS)p[x]=p[x].filter(n=>n!==m.name);sel=m;active=m.area;review=null;update()}
 const move=k=>{const a=shown(),i=a.indexOf(sel);if(!a.length)return;sel=a[i<0?0:(i+k+a.length)%a.length];S.draft=review=null;focusOn()};
 cv.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();move(k)}});
@@ -403,11 +447,10 @@ function judge(a){
  const {N:[n],D,G,S:seg}=plan(a),star=STARS[n],good=[],think=[],mine=S.own.filter(m=>m.area===a).map(m=>m.name);
  if(star){good.push(`<b>${n}:</b> ${star[0]}`);if(star[3])think.push(`<b>${n}:</b> ${star[3]}`);
   if(G.includes(star[1]))good.push(`<b>${star[1]}</b> covers the main risk here. ${star[2]}`);else think.push(`Consider <b>${star[1]}</b> as a guardrail. ${star[2]}`);
-  const pair=[RECALL,PRECISION],both=pair.includes(n)&&D.some(d=>pair.includes(d)),yes=D.filter(d=>MOVES[d]?.includes(n)),no=D.filter(d=>MOVES[d]&&!MOVES[d].includes(n)&&!(both&&pair.includes(d)));
-  if(yes.length)good.push(`${and(yes)} should move your north star.`);
-  if(no.length)think.push(`${and(no)} ${no.length>1?'are':'is'} useful, but ${no.length>1?'don’t':'doesn’t'} directly move ${esc(n)}. Be ready to explain the link.`);
-  if(both)good.push('You have both precision and recall, so you can’t improve one by quietly hurting the other.');
-  else if(pair.includes(n))think.push(n===RECALL?'Recall on its own rewards commenting on everything. Consider adding precision as a driver.':'Precision on its own rewards staying quiet. Consider adding recall as a driver.')}
+  for(const g of G)if(g!==star[1]&&GUARDS[a][g]?.[n])good.push(`<b>${g}</b> is a useful guardrail too. ${GUARDS[a][g][n]}`);
+  const yes=D.filter(d=>MOVES[d]?.includes(n));if(yes.length)good.push(`${and(yes)} should move your north star.`);
+  if(n===RECALL&&!G.includes(PRECISION))think.push('Recall on its own rewards commenting on everything. Consider adding precision as a guardrail.');
+  if(n===PRECISION&&!G.includes(RECALL))think.push('Precision on its own rewards staying quiet. Consider adding recall as a guardrail.')}
  for(const s of seg){const m=find(s,a);if(m&&!m.own)good.push(`Splitting by <b>${s}</b> fits. ${m.why}`)}
  const names=[n,...D,...G],hard=names.filter(x=>LIB[x]?.[3]==='h'),part=names.filter(x=>LIB[x]?.[3]==='p');
  hard.forEach(x=>think.push(`<b>${x}</b> is hard to measure. ${LIB[x][6]}`));
@@ -420,6 +463,8 @@ function judge(a){
 function reviewHTML(a){
  const gap=missing(a);
  if(gap.length)return `<p><b>${a}</b></p><h2>Not finished yet</h2><p>Add at least one ${gap.map(k=>KINDS[k].one.toLowerCase()).join(', one ').replace(/, one ([^,]*)$/,' and one $1')} to see how your picks fit together.</p>`;
+ const off=misfits(a);
+ if(off.length)return `<p><b>${a}</b></p><h2>Not quite right yet</h2><ul>${off.map(x=>`<li>${esc(why(x.name,x.k,a))}.</li>`).join('')}</ul><p>Take out what’s in red, or choose a different north star.</p>`;
  const v=judge(a),c=v.think.length,head=c<=1?'This holds together':c<=3?'A solid start':'Worth another look';
  return `<p><b>Your ${a.toLowerCase()} plan</b></p><h2>${head}</h2><p>You believe that improving ${and(v.D)} will move ${and([v.n])}. ${and(v.G)} will warn you if something goes wrong, and you’ll split the results by ${and(v.seg)}.</p>
  ${v.good.length?`<h3>What’s working well</h3><ul>${v.good.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c?`<h3>Things to think about</h3><ul>${v.think.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${S.who&&Object.keys(v.team).length?`<h3>Who owns what</h3><ul>${Object.entries(v.team).map(([w,ms])=>`<li><b>${w}:</b> ${ms.join(', ')}</li>`).join('')}</ul>`:''}`;
@@ -438,10 +483,10 @@ function pane(){
   <div class="row act"><button>Drop it in</button><button type="button" id="cancel">Cancel</button></div></form>`}
  else if(review)b.innerHTML=reviewHTML(review);
  else if(!m)b.innerHTML=`<h2>Pick up to three</h2><p>Choose a focus from the buttons at the top, and its metrics will drop in.</p><p>Click a block to read what it means, then work out which box it belongs in: one north star, up to two drivers and up to two guardrails and one or two segments for each focus. You’ll get a review once a focus has one of each.</p>`;
- else b.innerHTML=`${note?`<p role="alert"><b>${esc(note)}</b></p>`:''}${known?`<p><b>${KINDS[boxOf(m)||m.k].one}</b> for ${m.area.toLowerCase()}</p>`:''}<h2>${esc(m.name)}</h2>${level(m)?`<p class="tag">${dot(m)}${LEVEL[level(m)]}</p>`:''}${S.who&&m.k!=='S'?`<p class="own"><b>${esc(m.who||'No owner yet')}</b> owns this.${m.others?` ${esc(m.others)} should follow it too.`:''}</p>`:''}<p>${esc(m.def)}</p>${m.how?`<p class="how">${esc(m.how)}</p>`:''}${m.why?`<p>${esc(m.why)}</p>`:''}${m.tip?`<p><b>Measuring it:</b> ${esc(m.tip)}</p>`:''}${known?(m.also?`<p>It can be a ${KINDS[m.k].one.toLowerCase()} or a ${KINDS[m.also].one.toLowerCase()} here.</p>`:'')+other(m):''}${known?'':`<p><b>Where does it go?</b></p><div class="row act">${Object.entries(KINDS).map(([k,v])=>`<button data-guess="${k}">${v.one}</button>`).join('')}</div>`}<div class="row act">${known?`<button id="put">${placed(m)?'Remove':'Add to plan'}</button>`:''}<button id="prev" aria-label="Previous metric">Back</button><button id="next">Next</button></div>`;
+ else b.innerHTML=`${note?`<p role="alert"><b>${esc(note)}</b></p>`:''}${known?`<p><b>${KINDS[boxOf(m)||m.k].one}</b> for ${m.area.toLowerCase()}</p>`:''}<h2>${esc(m.name)}</h2>${placed(m)&&!fits(m.name,boxOf(m),m.area)?`<p><b>✕ ${esc(why(m.name,boxOf(m),m.area))}.</b> Take it out, or choose a different north star.</p>`:''}${level(m)?`<p class="tag">${dot(m)}${LEVEL[level(m)]}</p>`:''}${S.who&&m.k!=='S'?`<p class="own"><b>${esc(m.who||'No owner yet')}</b> owns this.${m.others?` ${esc(m.others)} should follow it too.`:''}</p>`:''}<p>${esc(m.def)}</p>${m.how?`<p class="how">${esc(m.how)}</p>`:''}${m.why?`<p>${esc(m.why)}</p>`:''}${m.tip?`<p><b>Measuring it:</b> ${esc(m.tip)}</p>`:''}${known?(m.also?`<p>It can be a ${KINDS[m.k].one.toLowerCase()} or a ${[...m.also].map(k=>KINDS[k].one.toLowerCase()).join(' or a ')} here.</p>`:'')+other(m):''}${known?'':`<p><b>Where does it go?</b></p><div class="row act">${Object.entries(KINDS).map(([k,v])=>`<button data-guess="${k}">${v.one}</button>`).join('')}</div>`}<div class="row act">${known?`<button id="put">${placed(m)?'Remove':'Add to plan'}</button>`:''}<button id="prev" aria-label="Previous metric">Back</button><button id="next">Next</button></div>`;
  note='';$('pane').scrollTop=0;
 }
-$('pane').addEventListener('click',e=>{const id=e.target.id,g=e.target.dataset.guess;if(g)return guess(g);if(id==='put'){placed(sel)?unplace(sel):place(sel);$('put')?.focus({preventScroll:true});return}if(id==='next'||id==='prev'){move(id==='next'?1:-1);$(id).focus({preventScroll:true})}else if(id==='cancel'){S.draft=null;pane()}});
+$('pane').addEventListener('click',e=>{const id=e.target.id,g=e.target.dataset.guess;if(g)return guess(g);if(id==='put'){placed(sel)?unplace(sel):guess(sel.k);$('put')?.focus({preventScroll:true});return}if(id==='next'||id==='prev'){move(id==='next'?1:-1);$(id).focus({preventScroll:true})}else if(id==='cancel'){S.draft=null;pane()}});
 $('pane').addEventListener('input',()=>{$('f-name').setCustomValidity('');S.draft={who:$('f-who')?.value||'',name:$('f-name').value,area:$('f-area').value,k:$('f-k').value,def:$('f-def').value}});
 $('pane').addEventListener('submit',e=>{e.preventDefault();const k=$('f-k').value,m={own:true,area:$('f-area').value,who:$('f-who')?.value||'',k,name:$('f-name').value.trim(),def:$('f-def').value.trim()};if(!m.name||!m.def)return;
  if(find(m.name,m.area)){$('f-name').setCustomValidity('That name is already used in this focus.');$('f-name').reportValidity();return}
@@ -458,8 +503,8 @@ function toggle(a){
 }
 function board(){
  $('board').innerHTML=Array.from({length:MAX},(_,i)=>{const a=S.areas[i];
-  const slot=(k,n)=>{const name=a&&plan(a)[k][n],half=k==='N'?'':' half';return name?`<div data-box="${k}" class="on ${k}${half}${sel?.name===name&&a===active&&!review?' sel':''}" data-area="${a}" data-k="${k}" data-m="${esc(name)}"><span>${dot(find(name,a))}${esc(name)}${S.who&&find(name,a).who?`<small>${esc(find(name,a).who)}</small>`:''}</span></div>`:`<div data-box="${k}" class="${half}">${KINDS[k].one}</div>`};
-  return `<div class="col${a&&a===active&&S.areas.length>1?' act':''}${a===active||!active&&!i?' now':''}" data-i="${i}"><div class="fh${a?' on':''}" data-focus="${a||''}">${a?a+(missing(a).length?'':' ✓'):'Pick a focus'}</div>${slot('N',0)}${['D','G','S'].map(k=>slot(k,0)+slot(k,1)).join('')}</div>`}).join('');
+  const slot=(k,n)=>{const name=a&&plan(a)[k][n],half=k==='N'?'':' half';const off=name&&!fits(name,k,a);return name?`<div data-box="${k}"${off?` title="${esc(why(name,k,a))}"`:''} class="on ${k}${half}${off?' miss':''}${sel?.name===name&&a===active&&!review?' sel':''}" data-area="${a}" data-k="${k}" data-m="${esc(name)}"><span>${off?'✕ ':dot(find(name,a))}${esc(name)}${S.who&&find(name,a).who?`<small>${esc(find(name,a).who)}</small>`:''}</span></div>`:`<div data-box="${k}" class="${half}">${KINDS[k].one}</div>`};
+  return `<div class="col${a&&a===active&&S.areas.length>1?' act':''}${a===active||!active&&!i?' now':''}" data-i="${i}"><div class="fh${a?' on':''}" data-focus="${a||''}">${a?a+(done(a)?' ✓':''):'Pick a focus'}</div>${slot('N',0)}${['D','G','S'].map(k=>slot(k,0)+slot(k,1)).join('')}</div>`}).join('');
 }
 function bars(){
  document.querySelectorAll('#areas button').forEach(b=>{const on=S.areas.includes(b.dataset.area);b.setAttribute('aria-pressed',on);b.disabled=!on&&S.areas.length>=MAX});
