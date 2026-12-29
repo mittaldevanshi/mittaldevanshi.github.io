@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dad Bucks</title>
+<meta name="description" content="Count your money, plan what you want, and work out what's worth it.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Dad Bucks">
+<meta property="og:description" content="Count your money, plan what you want, and work out what's worth it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fffafc;--ink:#3b1733;--soft:#75526c;--line:#f0d3df;--link:#a3163f;--tint:#fff;--hot:#b3261e;--btn:#c2204a;--lilac:#d2c0f5;--pink:#ffd3e2;--butter:#ffe48a;--sky:#c5e2f8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em}
+h2{font-size:27px}h3{font-size:17px;margin:0}p{margin:0}
+.w{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
+header{background:var(--lilac)}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font:400 23px Caprasimo,Georgia,serif;margin-inline-end:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 13px;min-height:44px;font-weight:800;font-size:16px;border-radius:12px}
+nav a[aria-current]{background:#fff}nav a:hover{background:#ffffff80}
+#hero{background:repeating-linear-gradient(90deg,var(--pink) 0 26px,#fff4f8 26px 52px);padding-bottom:14px;position:relative}
+#hero::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:radial-gradient(circle at 14px 14px,var(--bg) 13px,transparent 13.5px) 0 0/28px 14px}
+#hero .w>div:first-child{background:#fff;border-radius:24px;padding:26px 28px;box-shadow:0 5px 0 #3b173326}
+#hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:32px;align-items:center;padding-block:34px 40px}
+#hero .big{font-size:clamp(46px,8vw,76px);margin:6px 0 20px;font-variant-numeric:tabular-nums}
+#card{width:100%;display:block;border-radius:16px;box-shadow:0 6px 0 #3b173333}
+button,input,select{font:inherit;min-height:46px;border-radius:14px}
+button{border:1px solid var(--btn);background:var(--btn);color:#fff;font-weight:800;padding:9px 20px;cursor:pointer}
+button.alt{background:#fff;color:var(--link);border-color:currentColor}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+main{padding-block:32px 56px;display:grid;gap:40px}
+section{display:grid;gap:14px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.notice{background:var(--tint);padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border-radius:18px;border:2px dashed #e39ab5}
+.list{border-top:3px solid var(--lilac)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.item b{font-weight:600}.item p{color:var(--soft);font-size:15px}
+.amt{font-variant-numeric:tabular-nums;font-weight:600;text-align:end;font-size:19px}
+.bar{height:24px;background:var(--line);border-radius:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:12px;background:repeating-linear-gradient(115deg,#c2204a 0 12px,#e2557c 12px 24px)}
+.soft{color:var(--soft)}.fine{font-size:14px;color:var(--soft)}.hot{color:var(--hot);font-weight:600}
+form,.stack{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:600;font-size:16px}
+input,select{width:100%;border:1px solid var(--soft);background:var(--bg);color:var(--ink);padding:8px 12px;font-weight:400}
+input[type=range]{padding:0;border:0;accent-color:var(--btn)}
+dialog{border:0;border-radius:26px;padding:0;width:min(540px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 70px #0007}
+dialog::backdrop{background:#3b1733b8}
+dialog>div{padding:26px;display:grid;gap:18px}
+.split{display:flex;justify-content:space-between;gap:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pair>div{background:#efe7fd;padding:14px 16px;border-radius:16px}.pair>div+div{background:#fff0b8}.pair .big{font-size:29px}
+.col button{width:100%}.col{display:grid;gap:10px}
+.lead{display:flex;gap:14px;align-items:center}.lead svg{flex:none}.st .o *{fill:#fff;stroke:#fff;stroke-width:7;stroke-linejoin:round}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.tiles button{display:grid;gap:8px;justify-items:center;text-align:center;padding:18px 10px;color:var(--ink);border:0;border-radius:20px;background:var(--c)}
+.flow{display:grid;gap:6px}details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 16px}summary{display:grid;gap:6px;padding:14px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary .soft{font-size:15px}.fill{display:block;height:16px;border-radius:8px;background:#f7e6ed}.fill i{display:block;height:100%;border-radius:8px}details p{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{background:#fff;color:var(--ink);border:2px solid var(--line);padding:6px 12px}.opts button[aria-pressed=true]{border-color:var(--btn);background:#ffeaf1}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pick label{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 12px;cursor:pointer}.pick label:has(:checked){border-color:var(--btn);background:#ffeaf1}.pick input{width:20px;min-height:20px;flex:none;accent-color:var(--btn)}
+.stock{grid-template-columns:minmax(0,1fr) 120px 150px auto}.spark{width:120px;height:40px}@media(max-width:760px){.stock{grid-template-columns:minmax(0,1fr) auto}.stock .spark{grid-row:2;width:100%}.stock .row{grid-row:2;justify-self:end}}
+.btn{display:inline-flex;align-items:center;min-height:46px;border-radius:14px;background:var(--btn);color:#fff;font-weight:800;padding:9px 20px;text-decoration:none}.wa{background:#e4f6e6;border-radius:4px 18px 18px 18px;padding:16px 18px;font-size:16px}.yes{color:#1d6b4f;font-weight:700}button.link{background:none;border:0;color:var(--link);text-decoration:underline;padding:0 6px;min-height:32px;font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.trio>div{background:#fff0b8;border-radius:20px;padding:18px 22px}.trio>div:nth-child(2){background:#efe7fd}.trio>div:nth-child(3){background:#ffe0ea}.trio .big{font-size:38px}footer a{color:var(--link)}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:8px 10px 8px 18px;border-radius:18px;display:flex;gap:14px;align-items:center;z-index:5}
+#toast button{background:transparent;color:inherit;border-color:currentColor}
+footer{border-top:1px solid var(--line);padding-block:18px 28px}
+[hidden]{display:none!important}
+@media(max-width:760px){#hero .w,.two{grid-template-columns:minmax(0,1fr)}#hero .w{padding-block:26px;gap:24px}#card{max-width:360px}nav{margin-inline:-10px}nav a{padding-inline:10px;font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffe48a" stroke="#3b1733" stroke-width="2"/><path d="M10 9h12M10 14h12M10 9h4c7 0 7 9 0 9h-4l9 7" fill="none" stroke="#3b1733" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>Dad Bucks</div>
+<nav aria-label="Main"><a href="#money">My money</a><a href="#wishes">Wish list</a><a href="#invest">Stocks</a><a href="#rewards">Rewards</a><a href="#parents">For my parents</a></nav></div></header>
+<div id="hero"></div>
+<main class="w" id="view"></main>
+<footer class="w fine">Dad Bucks keeps count of money you already have. It doesn’t hold any money. This is a prototype, and what you enter is saved only in this browser. <a href="#me">My details</a></footer>
+<dialog id="dlg" aria-labelledby="dt"><div id="db"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='paisavasool1',DAY=864e5;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const usd=c=>(c<0?'-':'')+'₹'+(Math.abs(c)/100).toLocaleString('en-IN',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
+const cents=v=>{const n=Math.round(parseFloat(String(v).replace(/[₹,\s]/g,''))*100);return n>0&&n<=100000000?n:0};
+const CATS=['Books','Stationery','Art','Clothes','Beauty','Games','Toys','Snacks','Giving','Other'],HUE={Books:'#7d5fc4',Stationery:'#3f83bd',Art:'#d9701f',Clothes:'#c2204a',Beauty:'#e2557c',Games:'#2f8f83',Toys:'#d99a00',Snacks:'#a8633a',Giving:'#8a4fa0',Other:'#8b7785','Don’t know':'#5b4a57'},RATE={y:'Paisa vasool',m:'Sort of',n:'Not worth it'};
+let S,undo=null,tt;
+/* ---------- pretend stocks: made-up companies and prices that move once a week ---------- */
+const START=1000000,wkno=t=>Math.floor(t/(7*DAY)),CO=[['chai','Chai Corner','Tea stalls and snacks',60000,.05,'#d9701f'],['bat','Sixer Sports','Cricket bats and shoes',90000,.08,'#3f83bd'],['mob','Jugnu Mobiles','Phones and earbuds',140000,.11,'#7d5fc4']];
+const noise=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return(x-Math.floor(x))*2-1};
+const priceAt=(id,w)=>{if(id==='all')return Math.round(CO.reduce((n,c)=>n+priceAt(c[0],w)/c[3],0)/CO.length*1000)*100;const i=CO.findIndex(c=>c[0]===id),c=CO[i];let p=c[3];for(let k=S.inv.w0+1;k<=w;k++)p*=1+.004+c[4]*noise(i+1,k);return Math.round(p/100)*100};
+const STOCKS=[['all','The whole basket','A little of all three companies',0,0,'#c2204a'],...CO],price=id=>priceAt(id,wkno(now()));
+const holding=()=>STOCKS.reduce((n,[id])=>n+(S.inv.own[id]||0)*price(id),0);
+function spark(id,c){const w=wkno(now()),v=Array.from({length:13},(_,i)=>priceAt(id,Math.max(S.inv.w0,w-12+i))),a=Math.min(...v),b=Math.max(...v);return `<svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none" role="img" aria-label="Price over the last 12 weeks"><polyline points="${v.map((x,i)=>`${i*10},${(36-(x-a)/(b-a||1)*32).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
+/* stars reward looking back, waiting and keeping money, never spending. At most once a day each, except look-backs */
+const star=(k,n)=>{const d=new Date(now()).toDateString();if(k&&S.got[k]===d)return;if(k)S.got[k]=d;S.stars+=n};
+
+/* dates: "today" can be moved forward from My details, to try things out */
+const now=()=>Date.now()+(S?.skip||0)*DAY;
+const nice=t=>new Date(t).toLocaleDateString('en-IN',{month:'short',day:'numeric'});
+const month=t=>{const d=new Date(t),n=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(n,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return +d};
+
+function sample(){
+ const t=Date.now(),a=d=>t-d*DAY;let id=1;const x=(d,what,amt,o)=>({id:id++,t:a(d),what,amt,...o}),b=(cat,rate)=>({cat,rate}),f=src=>({src});
+ return{ready:true,stars:25,got:{},open:[],asks:[],perks:[{name:'Pick the family movie',cost:30},{name:'Choose what’s for dinner',cost:40},{name:'One hour of extra screen time',cost:50}],inv:{cash:640000,own:{all:2,chai:3},w0:wkno(Date.now())-12},name:'Anaya',boards:['Journaling','Outfits'],look:{skin:'lilac',st:['bow','star','toast','heart']},skip:0,next:100,pocket:100000,payday:month(a(1)),goal:{name:'Headphones',price:450000},
+ tx:[x(62,'Pocket money',100000,f('Pocket money')),x(58,'Comic book',-29900,b('Books','y')),x(47,'Sticker pack',-14900,b('Stationery','y')),x(40,'Birthday money',110000,f('Nani')),x(36,'Slime kit',-39900,b('Toys','n')),x(31,'Pocket money',100000,f('Pocket money')),x(25,'Mystery novel',-35000,b('Books','y')),x(15,'Animal shelter',-20000,{cat:'Giving'}),x(9,'Phone charm',-24900,b('Other',null)),x(1,'Pocket money',100000,f('Pocket money')),x(0,'Money from Chachu',50100,f('Chachu'))].map(q=>q.t<a(9.5)?{...q,ok:'y'}:q),
+ counts:[{t:a(8),app:145400,real:145400}],sent:a(8),born:a(62),
+ wish:[{id:60,name:'Marker set',price:45000,cat:'Art'},{id:61,name:'Canvas tote bag',price:59900,cat:'Clothes'}]};
+}
+const blank=o=>({...sample(),stars:0,inv:{cash:START,own:{},w0:wkno(Date.now())-12},counts:[],sent:0,born:Date.now(),ready:false,name:'You',boards:[],tx:[],wish:[],goal:null,pocket:0,payday:month(Date.now()),...o});
+const total=()=>S.tx.reduce((n,x)=>n+x.amt,0),perWeek=()=>S.pocket*12/52,weeks=c=>perWeek()>0?Math.round(c/perWeek()):0,wk=n=>n===1?'1 week':n+' weeks';
+const left=(t=total())=>S.goal?Math.max(0,S.goal.price-t):0;
+const due=()=>S.tx.filter(x=>x.rate===null&&now()-x.t>=7*DAY-6e4);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+/* weekly habits: count the cash, then tell a parent. The PIN is a light lock for one shared device, kept apart from the rest */
+const lastCount=()=>S.counts.at(-1),countDue=()=>now()-(lastCount()?.t||S.born)>=7*DAY-6e4,sendDue=()=>now()-(S.sent||S.born)>=7*DAY-6e4;
+let PIN='';try{PIN=localStorage.getItem(KEY+'pin')||''}catch{}
+const setPin=v=>{PIN=v;try{v?localStorage.setItem(KEY+'pin',v):localStorage.removeItem(KEY+'pin')}catch{}};
+const OK={y:'Checked by a parent',q:'Let’s talk about this',f:'Fixed'},mark=x=>`<span class="${x.ok==='y'?'yes':x.ok==='q'?'hot':'soft'}">${OK[x.ok]||'Not checked yet'}</span>`;
+const open_=()=>S.tx.filter(x=>!x.ok),inn=l=>l.filter(x=>x.src).reduce((n,x)=>n+x.amt,0),out=l=>-l.filter(x=>x.cat).reduce((n,x)=>n+x.amt,0);
+function note(){const w=S.tx.filter(x=>now()-x.t<7*DAY),c=lastCount(),d=due()[0],b=w.filter(x=>x.cat&&!x.fix);
+ return [`Hi! Here’s ${S.name}’s Dad Bucks update.`,`I have ${usd(total())}.`,`This week ${usd(inn(w))} came in and I spent ${usd(out(w))}${b.length?` (${b.map(x=>x.what).join(', ')})`:''}.`,!c?'I haven’t counted my cash yet.':c.app===c.real?`I counted my cash on ${nice(c.t)} and it matched.`:`I counted my cash on ${nice(c.t)} and it was ${usd(Math.abs(c.real-c.app))} ${c.real<c.app?'short':'over'}.`,S.goal?`I’m saving for: ${S.goal.name}, ${usd(left())} to go.`:'',open_().length?`${open_().length} ${open_().length===1?'entry needs':'entries need'} your check.`:'',`Ask me: ${d?`was the ${d.what} paisa vasool?`:S.wish[0]?`do I really want the ${S.wish[0].name}?`:'what am I saving for next?'}`].filter(Boolean).join('\n')}
+const wa=t=>`<a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(note())}">${t}</a>`;
+const paid=()=>S.pocket&&now()>=S.payday;
+function act(msg,f){undo=JSON.stringify(S);const was=S.stars,on=S.ready;f();if(on&&S.ready&&S.stars>was&&msg!=='This is a sample account')msg+=`. You earned ${S.stars-was} stars`;store();close();draw();
+ clearTimeout(tt);$('toast').innerHTML=`<span>${esc(msg)}</span><button id="undo">Undo</button>`;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,9000)}
+const tx=(what,amt,o)=>S.tx.push({id:S.next++,t:now(),what,amt,...o});
+let recent=false; /* show the last 30 days, or everything */
+
+/* ---------- pages ---------- */
+const PAGES={
+money(){
+ const d=due()[0],g=S.goal,L=left(),t=total();
+ const asks=[paid()?`<div class="notice"><div><h3>Did you get your ${usd(S.pocket)} pocket money?</h3><p>It was due on ${nice(S.payday)}.</p></div><div class="row"><button data-do="gotit">Yes, add it</button><button class="alt" data-do="notyet">Not yet</button></div></div>`:'',countDue()?`<div class="notice"><div><h3>Time for your weekly cash count</h3><p>${lastCount()?`Last counted on ${nice(lastCount().t)}.`:'You haven’t done one yet.'} It earns 5 stars, even if it doesn’t match.</p></div><button data-do="count">Count my cash</button></div>`:'',d?`<div class="notice"><div><h3>${esc(d.what)}, ${usd(-d.amt)}. Was it paisa vasool?</h3><p>You bought it on ${nice(d.t)}. There’s no wrong answer.</p></div><div class="row">${Object.entries(RATE).map(([k,v])=>`<button class="alt" data-do="rate" data-id="${d.id}" data-r="${k}">${v}</button>`).join('')}</div></div>`:'',sendDue()?`<div class="notice"><div><h3>Send your weekly update</h3><p>It opens WhatsApp with the message written. You pick who gets it.</p></div>${wa('Open WhatsApp')}</div>`:''].filter(Boolean).slice(0,2);
+ return `${asks.join('')}
+ <div class="opts" role="group" aria-label="Time period"><button data-do="span" data-v="" aria-pressed="${!recent}">All time</button><button data-do="span" data-v="1" aria-pressed="${recent}">Last 30 days</button></div>
+ <div class="two">${flow('Where my money went',x=>x.cat,x=>x.cat,k=>HUE[k]||HUE.Other,'You haven’t spent anything yet.')}${flow('Where my money came from',x=>x.src,x=>x.src,(k,i)=>['#c2204a','#7d5fc4','#3f83bd','#d99a00','#2f8f83'][i%5],'No money has come in yet.')}</div>
+ <section><h2>${g?`Saving for: ${esc(g.name)}`:'Pick something to save for'}</h2>${g?`<div class="split"><b>You have ${usd(Math.min(t,g.price))}</b><span class="soft">${usd(g.price)}</span></div><div class="bar" role="img" aria-label="${Math.min(100,Math.round(t/g.price*100))} percent of the way"><i style="width:${Math.max(0,Math.min(100,t/g.price*100))}%"></i></div>
+ <p>${L?`${usd(L)} to go. ${perWeek()?`If you save all your pocket money, that’s about ${wk(Math.max(1,weeks(L)))}.`:''}`:'You did it. You’ve saved enough.'}</p>`:'<p>A goal shows you how each choice moves you closer or further away.</p>'}<div class="row">${g&&!L?'<button data-do="goalbuy">Buy it</button>':''}<button class="alt" data-do="goal">${g?'Change my goal':'Set a goal'}</button></div></section><p><a href="#statement">See everything that came in and went out</a></p>`},
+wishes(){
+ return `<section><h2>My wish list</h2><p class="soft">Not sure yet? Put it here. If you still want it in a week, you probably mean it.</p><div class="list">${S.wish.map(w=>`<div class="item"><div><b>${esc(w.name)}</b><p>${usd(w.price)}${w.wait>now()?`. You’re waiting until ${nice(w.wait)}`:w.wait?'. Your wait is over. Do you still want it?':''}</p></div><div class="row"><button data-do="think" data-id="${w.id}">Think about it</button><button class="alt" data-do="drop" data-id="${w.id}" aria-label="Remove ${esc(w.name)}">Remove</button></div></div>`).join('')||'<p style="padding:18px 0">Nothing here yet.</p>'}</div><div><button class="alt" data-do="wish">Add a wish</button></div></section>${ideas()}`},
+statement(){
+ let b=0;const r=[...S.tx].sort((a,b)=>a.t-b.t).map(x=>({...x,b:b+=x.amt})).reverse();
+ return `<section><h2>Statement</h2><div class="list">${r.map(x=>`<div class="item"><div><b>${esc(x.what)}</b><p>${nice(x.t)}, ${x.cat?esc(x.cat):x.src===x.what?'money in':`from ${esc(x.src)}`}${x.rate?`. ${RATE[x.rate]}`:''}</p><p>${mark(x)}${x.ok==='y'||x.ok==='f'?'':` <button class="link" data-do="fix" data-id="${x.id}">Fix the amount</button>`}</p></div><div><div class="amt">${x.amt>0?'+':''}${usd(x.amt)}</div><p style="text-align:end">${usd(x.b)}</p></div></div>`).join('')||'<p style="padding:18px 0">Nothing here yet.</p>'}</div><p class="fine">The small number is how much you had afterward. Once a parent has checked an entry, it’s locked. Fixing an amount adds a new line, so nothing is hidden.</p></section>`},
+parents(){
+ const w=S.tx.filter(x=>now()-x.t<30*DAY),q=S.tx.filter(x=>x.rate),y=q.filter(x=>x.rate==='y'),b=w.filter(x=>x.cat).reverse(),L=left();
+ return `<section><h2>${esc(S.name)}’s money report</h2><p class="soft">Hand over the phone or tablet. This page is made to be shown.</p></section>${S.asks.map(x=>`<div class="notice"><div><h3>I earned this: ${esc(x.name)}</h3><p>I used ${x.cost} stars for it on ${nice(x.t)}.</p></div><button class="alt" data-do="given" data-id="${x.id}">Done, I got it</button></div>`).join('')}
+ <div class="trio"><div><p>I have</p><p class="big">${usd(total())}</p></div><div><p>Came in, last 30 days</p><p class="big">${usd(inn(w))}</p></div><div><p>I spent, last 30 days</p><p class="big">${usd(out(w))}</p></div></div>
+ <div class="two"><section><h2>Can you trust these numbers?</h2><div class="list"><div class="item"><div><b>Cash count</b><p>${!lastCount()?'Not done yet':lastCount().app===lastCount().real?`Matched on ${nice(lastCount().t)}`:`${usd(Math.abs(lastCount().real-lastCount().app))} ${lastCount().real<lastCount().app?'short':'over'} on ${nice(lastCount().t)}`}</p></div></div><div class="item"><div><b>Entries checked by a parent</b><p>${S.tx.filter(x=>x.ok==='y').length} of ${S.tx.length}${S.tx.some(x=>x.ok==='q')?`. ${S.tx.filter(x=>x.ok==='q').length} to talk about`:''}</p></div><button data-do="check" ${open_().length?'':'disabled'}>Parents, check</button></div></div></section>
+ <section><h2>Weekly WhatsApp update</h2><p class="wa">${esc(note()).replace(/\n/g,'<br>')}</p><div class="row">${wa('Open WhatsApp')}</div><p class="fine">${S.sent?`Last opened on ${nice(S.sent)}. `:''}You choose who gets it and tap send. It isn’t sent automatically yet.</p></section></div>
+ <div class="two"><section><h2>What I bought</h2><div class="list">${b.map(x=>`<div class="item"><div><b>${esc(x.what)}</b><p>${esc(x.cat)}, ${nice(x.t)}${x.rate?`. ${RATE[x.rate]}`:''}</p></div><div class="amt">${usd(-x.amt)}</div></div>`).join('')||'<p style="padding:18px 0">Nothing in the last 30 days.</p>'}</div></section>
+ <section><h2>My plan</h2><div class="list">${S.goal?`<div class="item"><div><b>Saving for: ${esc(S.goal.name)}</b><p>${L?`${usd(L)} to go`:'I’ve saved enough'}</p></div><div class="amt">${usd(S.goal.price)}</div></div>`:''}${S.wish.slice(0,3).map(x=>`<div class="item"><div><b>Thinking about: ${esc(x.name)}</b><p>${x.wait?`Waiting to decide until ${nice(x.wait)}`:'Not decided yet'}</p></div><div class="amt">${usd(x.price)}</div></div>`).join('')}${S.goal||S.wish.length?'':'<p style="padding:18px 0">No plans yet.</p>'}</div>${q.length?`<p>I looked back at ${q.length} ${q.length===1?'thing':'things'} I bought. <b>${y.length} ${y.length===1?'was':'were'} paisa vasool.</b></p>`:''}</section></div>`},
+me(){
+ return `<div class="two"><section><h2>My details</h2><form id="set"><label>My first name<input id="s-name" required maxlength="20" value="${esc(S.name)}"></label><label>Pocket money each month (leave empty if you don’t get any)<input id="s-amt" inputmode="decimal" value="${S.pocket?S.pocket/100:''}"></label><div><button>Save</button></div>${S.pocket?`<p class="fine">We’ll ask if you got it on ${nice(S.payday)}.</p>`:''}</form></section>
+ <section><h2>Try it out</h2><p class="soft">Skip ahead to see the pocket money question and the “was it paisa vasool?” question come up.</p><div class="col"><button class="alt" data-do="skip">Skip ahead one week</button><button class="alt" data-do="reset">Open the sample account</button><button class="alt" data-do="fresh">Start over</button></div>${S.skip?`<p class="fine">The app thinks today is ${nice(now())}.</p>`:''}</section></div>`},
+invest(){
+ const h=holding(),t=S.inv.cash+h,g=t-START;
+ return `<section><h2>Stocks, with pretend money</h2><p class="soft">You start with ${usd(START)} of pretend money. It’s separate from your real money. The companies and prices are made up, and prices change once a week.</p></section>
+ <div class="trio"><div><p>Pretend total</p><p class="big">${usd(t)}</p></div><div><p>Not invested yet</p><p class="big">${usd(S.inv.cash)}</p></div><div><p>${g<0?'Down since you started':'Up since you started'}</p><p class="big">${usd(Math.abs(g))}</p></div></div>
+ <section><div class="list">${STOCKS.map(([id,n,d,,,c])=>{const p=price(id),q=S.inv.own[id]||0,o=priceAt(id,Math.max(S.inv.w0,wkno(now())-12)),x=Math.round((p-o)/o*100);return `<div class="item stock"><div><b>${n}</b><p>${d}</p><p>${q?`You own ${q}, worth ${usd(q*p)}`:'You don’t own any'}</p></div>${spark(id,c)}<div><div class="amt">${usd(p)}</div><p style="text-align:end">${x<0?'Down':'Up'} ${Math.abs(x)}% in 12 weeks</p></div><div class="row"><button class="alt" data-do="trade" data-id="${id}" data-n="1" ${S.inv.cash<p?'disabled':''} aria-label="Buy one ${n}">Buy 1</button><button class="alt" data-do="trade" data-id="${id}" data-n="-1" ${q?'':'disabled'} aria-label="Sell one ${n}">Sell 1</button></div></div>`}).join('')}</div></section>
+ <section><h2>What to notice</h2><p>Compare the basket with the single companies. When one falls, another may rise, so the basket usually jumps around less. Real stocks can lose money too, and nobody knows what they’ll do next.</p></section>`},
+rewards(){
+ const lock=Object.entries(EXTRA).filter(([k])=>!S.open.includes(k));
+ return `<div class="notice"><div class="lead">${sticker('star',64)}<div><p class="big" style="font-size:40px">${S.stars} stars</p><p>You earn stars for thinking, not for spending.</p></div></div></div>
+ <div class="two"><section><h2>How to earn</h2><div class="list">${[['Look back on something you bought',5],['Wait a week, then decide',10],['Decide to keep your money',5],['Count your cash each week',5],['Add your pocket money on time',5]].map(([a,n])=>`<div class="item"><div><b>${a}</b></div><div class="amt">${n} stars</div></div>`).join('')}</div></section>
+ <section><h2>For my card</h2><div class="list">${lock.map(([k,[n,c]])=>`<div class="item"><div class="lead">${STICK[k]?sticker(k,42):`<svg width="46" height="32" aria-hidden="true"><defs>${pat(k,'q')}</defs><rect width="46" height="32" rx="7" fill="url(#q-${k})"/></svg>`}<b>${n}</b></div><button class="alt" data-do="unlock" data-k="${k}" ${S.stars<c?'disabled':''}>${c} stars</button></div>`).join('')||'<p style="padding:18px 0">You’ve unlocked everything.</p>'}</div></section></div>
+ <section><h2>Things to ask my family for</h2><p class="soft">Agree on these with your parents first. When you use your stars, it shows up on their page.</p><div class="list">${S.perks.map((x,i)=>`<div class="item"><div><b>${esc(x.name)}</b></div><div class="row"><button class="alt" data-do="ask" data-i="${i}" ${S.stars<x.cost?'disabled':''}>${x.cost} stars</button><button class="alt" data-do="unperk" data-i="${i}" aria-label="Remove ${esc(x.name)}">Remove</button></div></div>`).join('')}</div><div><button class="alt" data-do="perk">Add my own idea</button></div></section>`}
+};
+function flow(title,want,key,hue,none){
+ const by={},rows=S.tx.filter(x=>want(x)&&(!recent||now()-x.t<30*DAY));for(const x of rows)(by[key(x)]??=[]).push(x);
+ const sum=l=>Math.abs(l.reduce((n,x)=>n+x.amt,0)),all=sum(rows),r=Object.entries(by).sort((a,b)=>sum(b[1])-sum(a[1]));
+ return `<section><div class="split"><h2>${title}</h2><span class="amt">${usd(all)}</span></div><div class="flow">${r.map(([k,l],i)=>{const n=sum(l),q=l.filter(x=>x.rate),y=q.filter(x=>x.rate==='y').length;
+ return `<details><summary><span class="split"><b>${esc(k)}</b><span class="amt">${usd(n)}</span></span><span class="fill"><i style="width:${Math.max(3,n/sum(r[0][1])*100)}%;background:${hue(k,i)}"></i></span>${q.length?`<span class="soft">${y} of ${q.length} paisa vasool</span>`:''}</summary>${[...l].reverse().map(x=>`<p class="split"><span>${esc(x.what)}, ${nice(x.t)}</span><span>${usd(x.cat?-x.amt:x.amt)}</span></p>`).join('')}</details>`}).join('')||`<p class="soft">${recent?'Nothing in the last 30 days.':none}</p>`}</div></section>`}
+
+/* ---------- stickers and the card ---------- */
+const ring=[0,1,2,3,4].map(i=>`<circle cx="${(24+11*Math.sin(i*1.2566)).toFixed(1)}" cy="${(24-11*Math.cos(i*1.2566)).toFixed(1)}" r="8.500" fill="#8fc1ee"/>`).join('');
+const STICK={
+ bow:['Bow','<path d="M21 25l-9 17 8-3 4-12 4 12 8 3-9-17z" fill="#d94b78"/><path d="M24 20C16 7 4 8 5 18s10 14 19 6c9 8 18 4 19-6S32 7 24 20z" fill="#f0759c"/><circle cx="24" cy="21" r="5" fill="#c2204a"/>'],
+ heart:['Heart','<path d="M24 42C5 29 5 10 16 9c4 0 7 3 8 6 1-3 4-6 8-6 11 1 11 20-8 33z" fill="#c2204a"/><path d="M12 18c0-3 2-5 4-5" fill="none" stroke="#ffb3c8" stroke-width="3" stroke-linecap="round"/>'],
+ star:['Star','<path d="M24 5l5.600 12.200 13.300 1.600-9.800 9.100 2.600 13.100L24 34.500 12.300 41l2.600-13.100-9.800-9.100 13.300-1.600z" fill="#f7c22f"/>'],
+ flower:['Flower',ring+'<circle cx="24" cy="24" r="7" fill="#f7c22f"/>'],
+ cherry:['Cherries','<path d="M15 31C17 18 24 10 33 7c-1 10 0 16 1 22" fill="none" stroke="#4d7a3a" stroke-width="3"/><circle cx="14" cy="34" r="8" fill="#c2204a"/><circle cx="34" cy="33" r="8" fill="#d63a61"/>'],
+ toast:['Cat toast','<path d="M10 12l4-8 7 6h6l7-6 4 8c5 3 4 10 1 12v15a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V24c-3-2-4-9 1-12z" fill="#c98a4b"/><path d="M13 15c7-3 15-3 22 0 3 2 2 5 0 7v15H13V22c-2-2-3-5 0-7z" fill="#f8dfae"/><circle cx="19" cy="25" r="1.800" fill="#3b1733"/><circle cx="29" cy="25" r="1.800" fill="#3b1733"/><path d="M21 30c1 2 5 2 6 0" fill="none" stroke="#3b1733" stroke-width="1.700" stroke-linecap="round"/>']};
+const art=k=>`<g class="st"><g class="o">${STICK[k][1]}</g>${STICK[k][1]}</g>`,sticker=(k,n=48)=>`<svg width="${n}" height="${n}" viewBox="-2 -2 52 52" aria-hidden="true">${art(k)}</svg>`;
+STICK.cone=['Ice cream','<path d="M15 23h18l-9 21z" fill="#d99a4e"/><circle cx="17" cy="18" r="7" fill="#ffb3c8"/><circle cx="31" cy="18" r="7" fill="#bfe6d6"/><circle cx="24" cy="12" r="7.500" fill="#fff3c4"/>'];
+STICK.moon=['Moon','<path d="M31 6a18 18 0 1 0 9 26A15 15 0 0 1 31 6z" fill="#8a6fd0"/>'];
+const EXTRA={night:['Starry night pattern',20],cherrycheck:['Mint check pattern',20],cone:['Ice cream sticker',15],moon:['Moon sticker',15]};
+const SKIN={night:['Starry night','#3a2b66','<circle cx="6" cy="8" r="1.800" fill="#ffe48a"/><circle cx="20" cy="18" r="2.600" fill="#ffe48a"/><circle cx="14" cy="26" r="1.200" fill="#fff"/>'],cherrycheck:['Mint check','#fff','<path d="M0 0h14v28H0zM0 0h28v14H0z" fill="#2f9f83" fill-opacity=".4"/>'],stripes:['Candy stripes','#ff9dbd','<rect width="14" height="28" fill="#ffd3e2"/>'],gingham:['Gingham','#fff','<path d="M0 0h14v28H0zM0 0h28v14H0z" fill="#c2204a" fill-opacity=".42"/>'],lilac:['Lilac dots','#bfa6ef','<circle cx="7" cy="7" r="4" fill="#fff"/><circle cx="21" cy="21" r="4" fill="#fff"/>'],sky:['Blue plaid','#a9d1f2','<path d="M7 0v28M0 7h28" stroke="#fff" stroke-width="4"/><path d="M20 0v28M0 20h28" stroke="#5b95c9" stroke-width="1.500"/>']};
+const pat=(k,p)=>`<pattern id="${p}-${k}" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="${SKIN[k][1]}"/>${SKIN[k][2]}</pattern>`,mine=o=>Object.entries(o).filter(([k])=>!EXTRA[k]||S.open.includes(k));
+const SPOT=[[322,14,12],[262,72,-10],[334,92,8],[286,144,14],[340,176,-12],[228,18,-6]];
+function card(){
+ const k=S.look.skin;
+ return `<svg id="card" viewBox="0 0 400 252" role="img" aria-label="Money card for ${esc(S.name)}, ${SKIN[k][0]}"><defs><pattern id="p-${k}" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="${SKIN[k][1]}"/>${SKIN[k][2]}</pattern></defs><rect width="400" height="252" rx="16" fill="url(#p-${k})"/>
+ <g fill="#fff"><rect x="18" y="18" width="156" height="42" rx="12"/><rect x="18" y="172" width="196" height="62" rx="12"/></g><g fill="#3b1733" font-family="Caprasimo,Georgia,serif"><text x="31" y="47" font-size="23">Dad Bucks</text><text x="31" y="203" font-size="${S.name.length>11?17:25}">${esc(S.name)}</text></g><text x="31" y="223" fill="#75526c" font-size="13" font-weight="700" font-family="Nunito,sans-serif">My money card</text>
+ <g transform="translate(26 88)"><rect width="54" height="42" rx="8" fill="#ffe48a" stroke="#3b1733" stroke-width="2"/><path d="M1 15h17v12H1M53 15H36v12h17M18 1v40M36 1v40" fill="none" stroke="#3b1733" stroke-width="1.500"/></g>
+ ${S.look.st.map((n,i)=>`<g transform="translate(${SPOT[i][0]} ${SPOT[i][1]}) rotate(${SPOT[i][2]} 24 24) scale(1.150)">${art(n)}</g>`).join('')}</svg>`}
+/* sample boards stand in for a real Pinterest connection, which needs a server and Pinterest's approval */
+const BOARDS={
+ Journaling:['star','#c5e2f8',[['Striped notebook','Stationery'],['Sticker sheets','Stationery'],['Washi tape set','Stationery']]],
+ Baking:['toast','#fff0b8',[['Cookie cutters','Other'],['Mini whisk and bowl','Other'],['Recipe notebook','Stationery']]],
+ Outfits:['bow','#ffd3e2',[['Canvas tote bag','Clothes'],['Hair bows','Clothes'],['Knit sweater','Clothes']]],
+ 'My room':['flower','#e3d6fb',[['Pressed flower frame','Art'],['Small plush toy','Toys'],['String lights','Other']]]};
+const boards=()=>(S.boards||[]).filter(b=>BOARDS[b]);
+const ideas=()=>boards().length?`<section><div class="split"><h2>Ideas from my boards</h2></div><p class="soft">Sample boards for now. Pick something you like, then find out what it really costs.</p>${boards().map(b=>`<h3>From your “${esc(b)}” board</h3><div class="tiles">${BOARDS[b][2].map(([n],i)=>`<button style="--c:${BOARDS[b][1]}" data-do="idea" data-b="${b}" data-i="${i}">${sticker(BOARDS[b][0],56)}<span>${n}</span></button>`).join('')}</div>`).join('')}<div class="row"><button class="alt" data-do="connect">Choose other boards</button><button class="alt" data-do="unlink">Disconnect</button></div></section>`
+ :`<section><h2>Need some ideas?</h2><div class="notice"><div class="lead">${sticker('heart',52)}<div><h3>Use your Pinterest boards</h3><p>Pick the boards you want to share, and get wish list ideas from them.</p></div></div><button data-do="connect">Connect Pinterest</button></div></section>`;
+function decorate(){show(`<h2 id="dt">Make it yours</h2>${card()}<div class="stack"><h3>Pattern</h3><div class="opts">${mine(SKIN).map(([k,v])=>`<button data-do="skin" data-k="${k}" aria-pressed="${S.look.skin===k}">${v[0]}</button>`).join('')}</div><h3>Stickers, up to six</h3><div class="opts">${mine(STICK).map(([k,v])=>`<button data-do="stick" data-k="${k}" aria-label="Add ${v[0]}">${sticker(k,38)}</button>`).join('')}</div></div><div class="row"><button data-do="close">Done</button><button class="alt" data-do="peel" ${S.look.st.length?'':'disabled'}>Peel off the last one</button></div>`)}
+const relook=f=>{f();store();draw();decorate()};
+
+/* ---------- dialogs ---------- */
+const show=h=>{$('db').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0},close=()=>$('dlg').open&&$('dlg').close();
+const cancel='<button type="button" class="alt" data-do="close">Cancel</button>';
+let pick=null;
+const setup=()=>show(`<h2 id="dt">Nearly there</h2><form id="setupf"><label>Your first name<input id="u-name" required maxlength="20" autocomplete="off"></label><label>How much money do you have right now? (₹)<input id="u-have" inputmode="decimal" autocomplete="off" placeholder="Count it up"></label><label>Pocket money each month, if you get any (₹)<input id="u-pocket" inputmode="decimal" autocomplete="off"></label><div class="row"><button>Open my account</button>${cancel}</div></form>`);
+const itemForm=(title,btn,id)=>show(`<h2 id="dt">${title}</h2><form id="${id}"><label>What is it?<input id="i-name" required maxlength="40" autocomplete="off"></label><label>How much does it cost? (₹)<input id="i-price" required inputmode="decimal" autocomplete="off" placeholder="499"></label>${id==='goalf'?'':`<label>What kind of thing is it?<select id="i-cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>`}<div class="row"><button>${btn}</button>${cancel}</div></form>`);
+function think(w){
+ pick=w;const t=total(),after=t-w.price,n=S.goal?weeks(left(after)-left(t)):0;
+ show(`<div class="stack"><h2 id="dt">${esc(w.name)}, ${usd(w.price)}</h2><p>${after<0?`You have ${usd(t)}, so you’re <span class="hot">${usd(-after)} short</span>.`:'It’s your money, so it’s your choice. Here’s what it means.'}</p></div>
+ <div class="pair"><div><p class="soft">You have now</p><p class="big">${usd(t)}</p></div><div><p class="soft">${after<0?'You still need':'If you buy it'}</p><p class="big">${usd(Math.abs(after))}</p></div></div>
+ ${n>0&&after>=0?`<p>Your goal (${esc(S.goal.name)}) would move about <b>${wk(n)} further away</b>.</p>`:''}
+ <div class="col"><button class="alt" data-do="buy" ${after<0?'disabled':''}>Yes, buy it</button><button class="alt" data-do="wait">Wait a week and see</button><button class="alt" data-do="keep">No, keep my money</button></div><div><button class="alt" data-do="close">Go back</button></div>`)}
+const bad=(id,m)=>{const e=$(id);e.setCustomValidity(m);e.reportValidity();return false};
+const money=id=>cents($(id).value)||bad(id,'Type an amount, like 500');
+
+/* ---------- actions ---------- */
+const byId=(l,id)=>l.find(x=>x.id===+id),unwish=w=>{S.wish=S.wish.filter(x=>x.id!==w.id)};
+const pinForm=()=>show(`<h2 id="dt">${PIN?'Parents, enter your PIN':'Parents, choose a PIN'}</h2><p>${PIN?'Then you can check the entries.':'Four numbers. Keep it to yourself, so only you can check entries.'}</p><form id="pinf"><label>PIN<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><div class="row"><button>Continue</button>${cancel}</div></form>`);
+let trusted=false;
+const checkList=()=>{const l=open_();if(!trusted)return pinForm();if(!l.length){close();draw();return}show(`<h2 id="dt">Are these right?</h2><p class="soft">Tick what you know is true. If something looks wrong, mark it to talk about.</p><div class="list">${l.map(x=>`<div class="item"><div><b>${esc(x.what)}</b><p>${usd(x.amt)}, ${nice(x.t)}</p></div><div class="row"><button class="alt" data-do="ok" data-v="y" data-id="${x.id}">Right</button><button class="alt" data-do="ok" data-v="q" data-id="${x.id}">Not right</button></div></div>`).join('')}</div><div><button data-do="close">Done</button></div>`)};
+const DO={
+ check:()=>{trusted=false;checkList()},
+ ok(d){if(!trusted)return;byId(S.tx,d.id).ok=d.v;undo=null;$('toast').hidden=true;store();draw();checkList()},
+ count:()=>show(`<h2 id="dt">Count your cash</h2><p>Count everything you have, notes and coins, and anything in your bank. Type what you really have, not what you think the app says.</p><form id="countf"><label>How much is there? (₹)<input id="c-n" required inputmode="decimal" autocomplete="off"></label><div class="row"><button>Check it</button>${cancel}</div></form>`),
+ lost(){const n=pick.gap;act('Thanks for being honest',()=>{logCount();tx('Don’t know where it went',-n,{cat:'Don’t know'})})},
+ recall:()=>show(`<h2 id="dt">What was it?</h2><form id="recallf"><label>What did you spend ${usd(pick.gap)} on?<input id="i-name" required maxlength="40" autocomplete="off"></label><label>What kind of thing is it?<select id="i-cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label><div class="row"><button>Add it</button>${cancel}</div></form>`),
+ extra(){const n=-pick.gap;act(`${usd(n)} added`,()=>{logCount();tx('Extra money I found',n,{src:'Found in a count'})})},
+ fix(d){pick=byId(S.tx,d.id);show(`<h2 id="dt">Fix the amount</h2><p>${esc(pick.what)} is down as ${usd(Math.abs(pick.amt))}.</p><form id="fixf"><label>What should it be? (₹)<input id="x-n" required inputmode="decimal" autocomplete="off"></label><div class="row"><button>Fix it</button>${cancel}</div></form>`)},
+ trade(d){const n=+d.n,p=price(d.id),nm=STOCKS.find(x=>x[0]===d.id)[1];act(`${n>0?'Bought':'Sold'} one ${nm} for ${usd(p)} of pretend money`,()=>{S.inv.cash-=n*p;S.inv.own[d.id]=(S.inv.own[d.id]||0)+n})},
+ unlock(d){const [n,c]=EXTRA[d.k];act(`Unlocked: ${n}`,()=>{S.stars-=c;S.open.push(d.k)})},
+ ask(d){const x=S.perks[d.i];act(`Show your parents: ${x.name}`,()=>{S.stars-=x.cost;S.asks.push({id:S.next++,t:now(),...x})})},
+ given:d=>act('Nice. Enjoy it',()=>{S.asks=S.asks.filter(x=>x.id!==+d.id)}),
+ unperk:d=>act('Removed',()=>S.perks.splice(+d.i,1)),
+ perk:()=>show(`<h2 id="dt">Add my own idea</h2><form id="perkf"><label>What would you like?<input id="k-n" required maxlength="50" autocomplete="off"></label><label>How many stars is it worth?<input id="k-c" type="number" required min="5" max="500" value="30"></label><div class="row"><button>Add it</button>${cancel}</div></form>`),
+ add:()=>show(`<h2 id="dt">Add money</h2><form id="addf"><label>Where did it come from?<input id="a-who" required maxlength="40" autocomplete="off"></label><div class="opts">${['Pocket money','Mummy','Papa','Nani','Dadi','I earned it'].map(w=>`<button type="button" data-do="who" data-w="${w}">${w}</button>`).join('')}</div><label>How much? (₹)<input id="a-n" required inputmode="decimal" autocomplete="off" placeholder="500"></label><div class="row"><button>Add it</button>${cancel}</div></form>`),
+ who(d){$('a-who').value=d.w;$('a-who').setCustomValidity('');$('a-n').focus()},setup:()=>{S.boards=[];setup()},
+ gotit:()=>act(`${usd(S.pocket)} added`,()=>{tx('Pocket money',S.pocket,{src:'Pocket money'});S.payday=month(S.payday);star('pocket',5)}),notyet:()=>act('We’ll ask again in 3 days',()=>{S.payday=now()+3*DAY}),
+ decorate,skin:d=>relook(()=>S.look.skin=d.k),stick:d=>relook(()=>{if(S.look.st.length<6)S.look.st.push(d.k)}),peel:()=>relook(()=>S.look.st.pop()),
+ idea(d){const [n,c]=BOARDS[d.b][2][d.i];itemForm('Add a wish','Add it','wishf');$('i-name').value=n;$('i-cat').value=c;$('i-price').focus()},
+ connect:()=>show(`<div class="stack"><h2 id="dt">Which boards can we use?</h2><p>Dad Bucks would only look at the boards you pick. It can’t post, follow or message anyone.</p></div><form id="linkf"><div class="pick">${Object.keys(BOARDS).map((b,i)=>`<label><input type="checkbox" id="b-${i}" value="${b}" ${boards().includes(b)?'checked':''}>${sticker(BOARDS[b][0],36)}${b}</label>`).join('')}</div><p class="fine">This is a trial with sample boards. It doesn’t connect to Pinterest yet.</p><div class="row"><button>Get ideas</button>${cancel}</div></form>`),
+ unlink:()=>act('Boards disconnected',()=>{S.boards=[]}),
+ close,span(d){recent=!!d.v;draw()},
+ rate:d=>act('Thanks. That’s saved for next time',()=>{byId(S.tx,d.id).rate=d.r;star('',5)}),
+ spend:()=>itemForm('What do you want to buy?','Think about it','buyf'),wish:()=>itemForm('Add a wish','Add it','wishf'),goal:()=>itemForm('What are you saving for?','Set my goal','goalf'),
+ think:d=>think(byId(S.wish,d.id)),
+ drop(d){const w=byId(S.wish,d.id);act(`Removed ${w.name}`,()=>unwish(w))},
+ buy(){const w=pick;act(`You bought ${w.name}`,()=>{tx(w.name,-w.price,w.cat==='Giving'?{cat:w.cat}:{cat:w.cat,rate:null});if(w.wait&&now()>=w.wait)star('',10);unwish(w)})},
+ wait(){const w=pick;act(`${w.name} can wait until ${nice(now()+7*DAY)}`,()=>{unwish(w);S.wish.push({id:w.id||S.next++,name:w.name,price:w.price,cat:w.cat,wait:now()+7*DAY})})},
+ keep(){const w=pick;act(`You kept ${usd(w.price)}`,()=>{if(w.wait&&now()>=w.wait)star('',10);else star('keep',5);unwish(w)})},
+ goalbuy(){const g=S.goal;act(`You saved up and bought it: ${g.name}`,()=>{tx(g.name,-g.price,{cat:'Other',rate:null});S.goal=null})},
+ skip:()=>act('Skipped ahead one week',()=>{S.skip+=7}),
+ reset:()=>act('This is a sample account',()=>{S=sample();location.hash='money'}),
+ fresh:()=>act('Starting over',()=>{setPin('');S=blank();location.hash='money'})
+};
+const logCount=()=>{S.counts.push({t:now(),app:pick.app,real:pick.real});star('count',5)};
+const FORM={
+ pinf(){const v=$('pin').value;if(!PIN)setPin(v);else if(v!==PIN)return bad('pin','That’s not the right PIN');trusted=true;checkList()},
+ countf(){const v=$('c-n').value.replace(/[₹,\s]/g,''),real=Math.round(parseFloat(v)*100);if(!(real>=0))return bad('c-n','Type an amount, like 500');const app=total(),gap=app-real;pick={app,real,gap};
+  if(!gap)return act('It matches. Well done',logCount);
+  show(gap>0?`<h2 id="dt">You’re ${usd(gap)} short</h2><p>The app says ${usd(app)} and you counted ${usd(real)}. That happens to everyone. Do you remember what it was?</p><div class="col"><button class="alt" data-do="recall">Yes, I spent it</button><button class="alt" data-do="lost">No, I don’t know</button><button class="alt" data-do="count">Let me count again</button></div>`:`<h2 id="dt">You have ${usd(-gap)} extra</h2><p>The app says ${usd(app)} and you counted ${usd(real)}. Did you forget to add some money?</p><div class="col"><button class="alt" data-do="extra">Add it</button><button class="alt" data-do="count">Let me count again</button></div>`)},
+ recallf(){const n=$('i-name').value.trim(),c=$('i-cat').value,g=pick.gap;act(`${n} added`,()=>{logCount();tx(n,-g,c==='Giving'?{cat:c}:{cat:c,rate:null})})},
+ fixf(){const n=money('x-n'),x=pick;if(!n)return;const diff=(x.cat?-n:n)-x.amt;if(!diff)return bad('x-n','That’s the same amount');act('Fixed',()=>{const o=byId(S.tx,x.id);o.ok='f';tx(`Correction: ${o.what}`,diff,{fix:true,...(o.cat?{cat:o.cat}:{src:o.src})})})},
+ perkf(){const x={name:$('k-n').value.trim(),cost:Math.round(+$('k-c').value)};if(x.name)act('Added',()=>S.perks.push(x))},
+ linkf(){const b=[...document.querySelectorAll('.pick input:checked')].map(x=>x.value);if(!b.length)return bad('b-0','Pick at least one board');S.ready?act('Here are some ideas',()=>{S.boards=b}):(S.boards=b,setup())},
+ setupf(){const n=$('u-name').value.trim(),h=cents($('u-have').value),p=cents($('u-pocket').value),b=S.boards;act(`Welcome, ${n}`,()=>{S=blank({ready:true,name:n,boards:b,pocket:p});if(h)tx('Money I already had',h,{src:'Already had'})})},
+ addf(){const n=money('a-n'),w=$('a-who').value.trim();if(n)act(`${usd(n)} added`,()=>tx(/^(pocket money|i earned it)$/i.test(w)?w:`Money from ${w}`,n,{src:w}))},
+ buyf(){const n=money('i-price');if(n)think({name:$('i-name').value.trim(),price:n,cat:$('i-cat').value})},
+ wishf(){const n=money('i-price');if(!n)return;const w={name:$('i-name').value.trim(),price:n,cat:$('i-cat').value};act(`${w.name} is on your list`,()=>S.wish.push({id:S.next++,...w}))},
+ goalf(){const n=money('i-price');if(!n)return;const g={name:$('i-name').value.trim(),price:n};act('Your goal is set',()=>{S.goal=g})},
+ set(){const w=$('s-name').value.trim(),n=cents($('s-amt').value);act('Saved',()=>{S.name=w;S.pocket=n;if(n&&S.payday<=now())S.payday=month(now())})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='undo'){if(!undo)return;S=JSON.parse(undo);store();$('toast').hidden=true;draw()}else if(b.dataset.do)DO[b.dataset.do](b.dataset)});
+document.addEventListener('click',e=>{if(e.target.closest('#wa')){S.sent=now();store();setTimeout(draw,800)}});
+document.addEventListener('submit',e=>{e.preventDefault();FORM[e.target.id]?.()});
+document.addEventListener('input',e=>{e.target.setCustomValidity?.('')});
+
+/* ---------- draw ---------- */
+const page=()=>PAGES[location.hash.slice(1)]?location.hash.slice(1):'money';
+function draw(){
+ const p=page();document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelector('nav').hidden=!S.ready;$('hero').hidden=S.ready&&p!=='money';
+ if(!S.ready){const c=S;S={...sample(),name:'Your name'};const art=card();S=c;$('hero').innerHTML=`<div class="w"><div class="stack"><h1 style="font-size:clamp(34px,5vw,50px)">Your money, and you’re in charge of it</h1><p>Turn the things you save on Pinterest into a wish list, count what you have, and work out what’s really paisa vasool.</p><div class="row"><button data-do="connect">Continue with Pinterest</button><button class="alt" data-do="setup">Start without it</button></div><p class="fine">Trial version: it uses sample boards and doesn’t connect to Pinterest yet.</p></div>${art}</div>`;
+ $('view').innerHTML=`<section><h2>How it works</h2><div class="list">${[['heart','Pick your boards','Get wish list ideas from what you already like.'],['star','Add your money','Pocket money, gifts, anything you earned. You type it in.'],['toast','Think, then buy','See what you’d have left before you decide.'],['bow','Show your parents','One page with what you have, what you bought and your plan.']].map(([k,a,b])=>`<div class="item"><div class="lead">${sticker(k,46)}<div><b>${a}</b><p>${b}</p></div></div></div>`).join('')}</div></section><div><button class="alt" data-do="reset">Look around a sample account</button></div>`;return}
+ $('hero').innerHTML=`<div class="w"><div><h1 style="font-size:26px">Welcome back, ${esc(S.name)}</h1><p class="big">${usd(total())}</p><div class="row"><button data-do="add">Add money</button><button class="alt" data-do="spend">Buy something</button><button class="alt" data-do="wish">Add a wish</button><button class="alt" data-do="count">Count my cash</button><button class="alt" data-do="decorate">Decorate my card</button></div></div>${card()}</div>`;
+ $('view').innerHTML=PAGES[p]()}
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+function boot(d){let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+ S=o?.tx?{counts:[],sent:0,born:o.tx[0]?.t||Date.now(),...o}:blank();draw()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
