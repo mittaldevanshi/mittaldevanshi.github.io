@@ -317,6 +317,10 @@ const fits=(name,k,a)=>{const n=plan(a).N[0],m=find(name,a);if(!n||!m||m.own||fi
 const misfits=a=>['D','G'].flatMap(k=>plan(a)[k].filter(n=>!fits(n,k,a)).map(name=>({name,k})));
 const why=(name,k,a)=>`${name}: not a ${k==='D'?'driver of':'guardrail for'} ${plan(a).N[0]}`;
 const done=a=>!missing(a).length&&!misfits(a).length;
+/* a mismatch asks people to think again: both definitions, then the question that links them */
+let doubt=null;
+const rethink=({name,k,area},h='h2')=>{const n=plan(area).N[0],one=KINDS[k].one.toLowerCase();
+ return `<${h}>Are you sure that’s the right one?</${h}><p>You chose <b>${esc(name)}</b> as a ${one} for <b>${esc(n)}</b>.</p><p class="how"><b>${esc(name)}</b><br>${esc(find(name,area).def)}</p><p class="how"><b>${esc(n)}</b><br>${esc(find(n,area).def)}</p><p>${k==='D'?'If the first one improved, would the second one improve because of it?':'If you pushed hard on the second one, would the first one show you what went wrong?'}</p><p>If not, try another ${one} or a different north star.</p>`};
 const slim=()=>W<560;
 /* each focus has its own lane of blocks under the plan. Phones have room for one lane, so they show the active focus */
 const lanes=()=>slim()&&active?[active]:S.areas;
@@ -423,7 +427,7 @@ cv.addEventListener('pointerup',e=>{const d=drag,h=held;drag=held=null;cv.style.
 /* wrong box: flash it red, turn the block red and let it fall back to its lane */
 function reject(m,a,k,boxes,c){
  const kk=k||(a&&find(m.name,a)?.k),off=a&&find(m.name,a)&&okBox(find(m.name,a),kk)&&!fits(m.name,kk,a);sel=m;S.draft=review=null;const mine=a&&find(m.name,a),one=mine&&KINDS[mine.k].one.toLowerCase();
- note=!a?'Pick a focus for this column first.':S.help<2?'Not quite. Try another box, or choose more hints.':!mine?`Wrong focus: put ${m.name} under ${m.area}.`:`${m.name} is a ${one} for ${a.toLowerCase()}, so it goes in a ${one} box.`;if(off)note=why(m.name,kk,a)+'.';pane();
+ note=!a?'Pick a focus for this column first.':S.help<2?'Not quite. Try another box, or choose more hints.':!mine?`Wrong focus: put ${m.name} under ${m.area}.`:`${m.name} is a ${one} for ${a.toLowerCase()}, so it goes in a ${one} box.`;if(off){note='';doubt={name:m.name,k:kk,area:a}}pane();
  boxes.forEach(x=>{x.classList.add('bad');x.addEventListener('animationend',()=>x.classList.remove('bad'),{once:true})});
  if(c){c.bad=performance.now();Body.setVelocity(c.b,{x:(Math.random()-.5)*5,y:-3});Body.setAngularVelocity(c.b,(Math.random()-.5)*.25)}
 }
@@ -464,7 +468,7 @@ function reviewHTML(a){
  const gap=missing(a);
  if(gap.length)return `<p><b>${a}</b></p><h2>Not finished yet</h2><p>Add at least one ${gap.map(k=>KINDS[k].one.toLowerCase()).join(', one ').replace(/, one ([^,]*)$/,' and one $1')} to see how your picks fit together.</p>`;
  const off=misfits(a);
- if(off.length)return `<p><b>${a}</b></p><h2>Not quite right yet</h2><ul>${off.map(x=>`<li>${esc(why(x.name,x.k,a))}.</li>`).join('')}</ul><p>Take out what’s in red, or choose a different north star.</p>`;
+ if(off.length)return `<p><b>${a}</b></p>${off.map((x,i)=>rethink({...x,area:a},i?'h3':'h2')).join('')}`;
  const v=judge(a),c=v.think.length,head=c<=1?'This holds together':c<=3?'A solid start':'Worth another look';
  return `<p><b>Your ${a.toLowerCase()} plan</b></p><h2>${head}</h2><p>You believe that improving ${and(v.D)} will move ${and([v.n])}. ${and(v.G)} will warn you if something goes wrong, and you’ll split the results by ${and(v.seg)}.</p>
  ${v.good.length?`<h3>What’s working well</h3><ul>${v.good.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c?`<h3>Things to think about</h3><ul>${v.think.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${S.who&&Object.keys(v.team).length?`<h3>Who owns what</h3><ul>${Object.entries(v.team).map(([w,ms])=>`<li><b>${w}:</b> ${ms.join(', ')}</li>`).join('')}</ul>`:''}`;
@@ -473,7 +477,7 @@ function reviewHTML(a){
 /* ---------- right pane ---------- */
 const other=m=>{const x=BASE.filter(o=>o.name===m.name&&o.area!==m.area);return x.length&&!m.own&&m.k!=='S'?`<p>Also used in ${x.map(o=>`${o.area.toLowerCase()} (${KINDS[o.k].one.toLowerCase()})`).join(', ')}.</p>`:''};
 function pane(){
- const m=sel,b=$('body');if(review&&!S.areas.includes(review))review=null;const known=m&&(S.help>1||placed(m));$('pane').className=S.draft||review||!m?'O':known||S.help?m.k:'X';
+ const m=sel,b=$('body');if(review&&!S.areas.includes(review))review=null;const known=m&&(S.help>1||placed(m)),q=doubt||(m&&placed(m)&&!fits(m.name,boxOf(m),m.area)?{name:m.name,k:boxOf(m),area:m.area}:null);doubt=null;$('pane').className=S.draft||review||!m?'O':known||S.help?m.k:'X';
  if(S.draft){const d=S.draft,opt=(v,t,c)=>`<option value="${v}" ${v===c?'selected':''}>${t}</option>`;
   b.innerHTML=`<h2>Add yours</h2><form id="f"><label>Metric name<input id="f-name" required maxlength="28" autocomplete="off" value="${esc(d.name)}"></label>
   <label>Focus area<select id="f-area">${(S.areas.length?S.areas:NAMES).map(a=>opt(a,a,d.area)).join('')}</select></label>
@@ -483,7 +487,8 @@ function pane(){
   <div class="row act"><button>Drop it in</button><button type="button" id="cancel">Cancel</button></div></form>`}
  else if(review)b.innerHTML=reviewHTML(review);
  else if(!m)b.innerHTML=`<h2>Pick up to three</h2><p>Choose a focus from the buttons at the top, and its metrics will drop in.</p><p>Click a block to read what it means, then work out which box it belongs in: one north star, up to two drivers and up to two guardrails and one or two segments for each focus. You’ll get a review once a focus has one of each.</p>`;
- else b.innerHTML=`${note?`<p role="alert"><b>${esc(note)}</b></p>`:''}${known?`<p><b>${KINDS[boxOf(m)||m.k].one}</b> for ${m.area.toLowerCase()}</p>`:''}<h2>${esc(m.name)}</h2>${placed(m)&&!fits(m.name,boxOf(m),m.area)?`<p><b>✕ ${esc(why(m.name,boxOf(m),m.area))}.</b> Take it out, or choose a different north star.</p>`:''}${level(m)?`<p class="tag">${dot(m)}${LEVEL[level(m)]}</p>`:''}${S.who&&m.k!=='S'?`<p class="own"><b>${esc(m.who||'No owner yet')}</b> owns this.${m.others?` ${esc(m.others)} should follow it too.`:''}</p>`:''}<p>${esc(m.def)}</p>${m.how?`<p class="how">${esc(m.how)}</p>`:''}${m.why?`<p>${esc(m.why)}</p>`:''}${m.tip?`<p><b>Measuring it:</b> ${esc(m.tip)}</p>`:''}${known?(m.also?`<p>It can be a ${KINDS[m.k].one.toLowerCase()} or a ${[...m.also].map(k=>KINDS[k].one.toLowerCase()).join(' or a ')} here.</p>`:'')+other(m):''}${known?'':`<p><b>Where does it go?</b></p><div class="row act">${Object.entries(KINDS).map(([k,v])=>`<button data-guess="${k}">${v.one}</button>`).join('')}</div>`}<div class="row act">${known?`<button id="put">${placed(m)?'Remove':'Add to plan'}</button>`:''}<button id="prev" aria-label="Previous metric">Back</button><button id="next">Next</button></div>`;
+ else if(q)b.innerHTML=`<div role="alert" style="display:contents">${rethink(q)}</div><div class="row act">${placed(m)?'<button id="put">Remove</button>':''}<button id="prev" aria-label="Previous metric">Back</button><button id="next">Next</button></div>`;
+ else b.innerHTML=`${note?`<p role="alert"><b>${esc(note)}</b></p>`:''}${known?`<p><b>${KINDS[boxOf(m)||m.k].one}</b> for ${m.area.toLowerCase()}</p>`:''}<h2>${esc(m.name)}</h2>${level(m)?`<p class="tag">${dot(m)}${LEVEL[level(m)]}</p>`:''}${S.who&&m.k!=='S'?`<p class="own"><b>${esc(m.who||'No owner yet')}</b> owns this.${m.others?` ${esc(m.others)} should follow it too.`:''}</p>`:''}<p>${esc(m.def)}</p>${m.how?`<p class="how">${esc(m.how)}</p>`:''}${m.why?`<p>${esc(m.why)}</p>`:''}${m.tip?`<p><b>Measuring it:</b> ${esc(m.tip)}</p>`:''}${known?(m.also?`<p>It can be a ${KINDS[m.k].one.toLowerCase()} or a ${[...m.also].map(k=>KINDS[k].one.toLowerCase()).join(' or a ')} here.</p>`:'')+other(m):''}${known?'':`<p><b>Where does it go?</b></p><div class="row act">${Object.entries(KINDS).map(([k,v])=>`<button data-guess="${k}">${v.one}</button>`).join('')}</div>`}<div class="row act">${known?`<button id="put">${placed(m)?'Remove':'Add to plan'}</button>`:''}<button id="prev" aria-label="Previous metric">Back</button><button id="next">Next</button></div>`;
  note='';$('pane').scrollTop=0;
 }
 $('pane').addEventListener('click',e=>{const id=e.target.id,g=e.target.dataset.guess;if(g)return guess(g);if(id==='put'){placed(sel)?unplace(sel):guess(sel.k);$('put')?.focus({preventScroll:true});return}if(id==='next'||id==='prev'){move(id==='next'?1:-1);$(id).focus({preventScroll:true})}else if(id==='cancel'){S.draft=null;pane()}});
