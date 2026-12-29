@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>Metric blocks</title>
-<meta name="description" content="Pick what the company is focusing on this quarter, drag in your metrics, and get a review of your plan.">
+<meta name="description" content="Can you tell a north star from a guardrail? Pick what your company is focusing on this quarter, drag the metrics into place, and get a review of your plan.">
 <link rel="canonical" href="https://devanshimittal.com/metric-blocks/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metric blocks">
-<meta property="og:description" content="Pick what the company is focusing on this quarter, drag in your metrics, and get a review of your plan.">
+<meta property="og:description" content="Can you tell a north star from a guardrail? Pick what your company is focusing on this quarter, drag the metrics into place, and get a review of your plan.">
 <meta property="og:url" content="https://devanshimittal.com/metric-blocks/">
 <meta property="og:image" content="https://devanshimittal.com/metric-blocks/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Space+Mono:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ebebeb,#151715);--dot:light-dark(#bcbcbc,#3a3d3a);--ink:light-dark(#151a17,#eff2ef);--soft:light-dark(#525852,#adb3ad);--line:light-dark(#bfc2bf,#3c403c);--card:light-dark(#f8f8f8,#1f221f);--n:#32e6a0;--n2:#17b87a;--nk:#04261a;--d:#0b6a48;--d2:#074631;--dk:#fff;--g:light-dark(#cdcfcd,#505450);--g2:light-dark(#b3b6b3,#383b38);--gk:light-dark(#151a17,#fff);--s:light-dark(#fff,#eef1ee);--s2:light-dark(#d3d6d3,#a5aba6);--sk:#151a17}
+:root{color-scheme:light dark;--bg:light-dark(#ebebeb,#151715);--dot:light-dark(#bcbcbc,#3a3d3a);--ink:light-dark(#151a17,#eff2ef);--soft:light-dark(#525852,#adb3ad);--line:light-dark(#bfc2bf,#3c403c);--card:light-dark(#f8f8f8,#1f221f);--n:#32e6a0;--n2:#17b87a;--nk:#04261a;--d:#0b6a48;--d2:#074631;--dk:#fff;--g:light-dark(#cdcfcd,#505450);--g2:light-dark(#b3b6b3,#383b38);--gk:light-dark(#151a17,#fff);--s:light-dark(#fff,#eef1ee);--s2:light-dark(#d3d6d3,#a5aba6);--sk:#151a17;--x:light-dark(#434a45,#939c95);--x2:light-dark(#2a2f2b,#6c746e);--xk:light-dark(#fff,#111512)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -48,9 +48,10 @@ small{display:block;font:400 11px/1.1 'Space Mono',monospace}.own{border-block:1
 #kinds button{border:0;border-radius:0;text-align:start;display:flex;flex-direction:column;justify-content:center;padding:8px 12px;font-size:15px;background:var(--c);color:var(--k);line-height:1.2}
 #kinds button:focus-visible{outline-color:var(--k);outline-offset:-5px}
 #kinds button[aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
-#kinds span{font-weight:400;font-size:14px;line-height:1.3;margin-top:2px}
+[data-help='0'] #kinds button{cursor:default}[data-help='0'] #kinds button:hover{border-color:transparent}
+.tools select{font:400 14px/1.2 'Space Mono',monospace}#kinds span{font-weight:400;font-size:14px;line-height:1.3;margin-top:2px}
 #pane.N .N,#pane.D .D,#pane.G .G,#pane.S .S{box-shadow:inset 0 0 0 1.5px var(--k)}
-.N{--c:var(--n);--c2:var(--n2);--k:var(--nk)}.D{--c:var(--d);--c2:var(--d2);--k:var(--dk)}.G{--c:var(--g);--c2:var(--g2);--k:var(--gk)}.S{--c:var(--s);--c2:var(--s2);--k:var(--sk)}.O{--c:var(--card);--c2:var(--card);--k:var(--ink)}
+.N{--c:var(--n);--c2:var(--n2);--k:var(--nk)}.D{--c:var(--d);--c2:var(--d2);--k:var(--dk)}.G{--c:var(--g);--c2:var(--g2);--k:var(--gk)}.S{--c:var(--s);--c2:var(--s2);--k:var(--sk)}.X{--c:var(--card);--c2:var(--x);--k:var(--ink)}.O{--c:var(--card);--c2:var(--card);--k:var(--ink)}
 #pane{background:var(--c);color:var(--k);overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 #pane h2{font-size:26px;line-height:1;margin:0;letter-spacing:-.045em;font-weight:700}#pane p{margin:0}
 #body{display:flex;flex-direction:column;gap:10px}
@@ -60,7 +61,7 @@ small{display:block;font:400 11px/1.1 'Space Mono',monospace}.own{border-block:1
 #pane footer{padding-top:4px;font-size:13px}#pane footer a{color:inherit}
 form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}#pane :is(input,select,textarea){background:var(--bg);color:var(--ink);font-weight:400;width:100%}
 [hidden]{display:none!important}
-@media(max-width:560px){.top{flex-wrap:wrap}h1{font-size:21px}#pane small{display:none}.tools button{padding:6px 9px;font-size:13px}}
+@media(max-width:560px){.top{flex-wrap:wrap}h1{font-size:21px}#pane small{display:none}.tools button,.tools select{padding:6px 9px;font-size:13px}}
 @media(min-width:760px){
 body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(290px,32%,400px)}
 header{grid-column:1/-1;padding:16px 24px 12px;gap:12px}#areas{margin:0 -24px;padding:3px 24px;flex-wrap:wrap}
@@ -74,7 +75,7 @@ header{grid-column:1/-1;padding:16px 24px 12px;gap:12px}#areas{margin:0 -24px;pa
 </style>
 </head>
 <body>
-<header><div class="top"><h1>What are you focusing on this quarter?</h1><div class="row tools"><button id="tohelp" aria-pressed="false">Turn on hints</button><button id="towho" aria-pressed="false">Show stakeholders</button><button id="toadd">Add yours</button></div></div>
+<header><div class="top"><h1>What are you focusing on this quarter?</h1><div class="row tools"><select id="tohelp" aria-label="How many hints to show"><option value="0">Hints: none</option><option value="1" selected>Hints: some</option><option value="2">Hints: all</option></select><button id="towho" aria-pressed="false">Stakeholders</button><button id="toadd">Add yours</button></div></div>
 <div class="bar"><div id="areas" role="group" aria-label="Focus areas, choose up to three"></div><div id="key"><span><i class="m y"></i>Measurable</span><span><i class="m p"></i>Partly</span><span><i class="m h"></i>Hard to measure</span></div></div></header>
 <main id="stage"><div id="board" role="group" aria-label="Your plan"></div><canvas id="cv" tabindex="0" role="application" aria-label="Metric blocks. Use the left and right arrow keys to move between them. The definition appears in the next pane, with a button to add it to your plan."></canvas></main>
 <aside id="pane" class="O"><div id="body" aria-live="polite"></div><div id="kinds" role="group" aria-label="What each kind means. Press to highlight those blocks"></div><footer>Metrics for an AI code reviewer. Fan project by <a href="https://devanshimittal.com">Devanshi Mittal</a>. Not made by or affiliated with Greptile.</footer></aside>
@@ -261,10 +262,10 @@ const NAMES=Object.keys(AREAS);
 const BASE=NAMES.flatMap(area=>AREAS[area].flatMap((names,i)=>names.map(name=>{const k='NDGS'[i];
  if(k==='S'){const [def,how,why]=SEGMENTS[name];return{area,k,name,def,how,why}}
  const [def,how,why,lv,own,others,tip]=LIB[name];return{area,k,also:k==='N'||k==='D'?(ALSO[name]!==k&&AREAS[area][0].includes(name)?ALSO[name]:''):'',name,def,how,why,lv,who:own,others,tip}})));
-let S={areas:[],own:[],draft:null,help:false,who:false,plan:{}},kind=null,sel=null,active=null,note='',review=null;
+let S={areas:[],own:[],draft:null,help:1,who:false,plan:{}},kind=null,sel=null,active=null,note='',review=null;
 const CAP={N:1,D:2,G:2,S:2}; /* how many of each kind fit in one focus */
 const EVERY=()=>[...BASE,...S.own];
-const shown=()=>S.areas.flatMap(a=>EVERY().filter(m=>m.area===a).sort((x,y)=>'NDGS'.indexOf(x.k)-'NDGS'.indexOf(y.k)));
+const shown=()=>S.areas.flatMap(a=>EVERY().filter(m=>m.area===a).sort((x,y)=>x.name.localeCompare(y.name)));
 const find=(name,area)=>EVERY().find(m=>m.name===name&&m.area===area);
 const plan=a=>{const x=S.plan[a]??={N:[],D:[],G:[],S:[]};for(const k in KINDS)x[k]=(x[k]??=[]).filter(n=>find(n,a));return x};
 const boxOf=m=>Object.keys(KINDS).find(k=>plan(m.area)[k].includes(m.name));
@@ -280,7 +281,7 @@ const pile=()=>shown().filter(m=>!placed(m)&&lanes().includes(m.area));
 /* ---------- physics ---------- */
 const cv=$('cv'),cx=cv.getContext('2d'),eng=Engine.create();eng.gravity.y=1.1;
 let hover=null,boardH=0,W=0,H=0,u=80,walls=[],drag=null;const cubes=[];
-const size=m=>u*(m.k==='N'?1.14:1);
+const size=()=>u; /* same size for all, so size does not give the type away */
 function add(m,x,y){const z=size(m),b=Bodies.rectangle(x,y,z,z,{restitution:.28,friction:.5,frictionAir:.012,angle:Math.random()*6});cubes.push({m,b});Composite.add(eng.world,b)}
 function resize(){
  const r=$('stage').getBoundingClientRect(),d=devicePixelRatio||1,oW=W,oH=H,ou=u;if(!r.width||!r.height)return;
@@ -307,9 +308,10 @@ function step(){
  Engine.update(eng,1000/60);
  /* a block that comes to rest over the plan gets nudged toward the middle */
  const top=boardH+u*.45;for(const c of cubes){const l=lane(c.m),x=c.b.position.x,h=u*.55,out=x<l.l+h?1:x>l.r-h?-1:0;
-  c.b.collisionFilter.mask=c===drag?.c||(x<l.l||x>l.r)?1:3;
+  c.b.collisionFilter.mask=c===drag?.c?1:x<l.l||x>l.r?0:3;
   if(c===drag?.c)continue;
-  if(x<l.l||x>l.r)Body.setVelocity(c.b,{x:out*7,y:c.b.velocity.y});
+  /* a block in the wrong lane passes over the others until it is home */
+  if(x<l.l||x>l.r)Body.setVelocity(c.b,{x:out*9,y:-1.5});
   else if(c.b.position.y>0&&c.b.position.y<top&&c.b.speed<.8)Body.setVelocity(c.b,{x:x<(l.l+l.r)/2?3:-3,y:-1})}
  for(const {b,m} of cubes)if(b.position.y>H+300||b.position.x<-200||b.position.x>W+200){Body.setPosition(b,{x:(lane(m).l+lane(m).r)/2,y:-u});Body.setVelocity(b,{x:0,y:0})}
 }
@@ -318,10 +320,10 @@ function step(){
 const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
 let col={};
 function colours(){const get=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
- for(const [k,p] of [['N','--n'],['D','--d'],['G','--g'],['S','--s']])col[k]=[get(p),get(p+'2'),get(p+'k')];col.ink=get('--ink');col.soft=get('--soft')}
+ for(const [k,p] of [['N','--n'],['D','--d'],['G','--g'],['S','--s'],['X','--x']])col[k]=[get(p),get(p+'2'),get(p+'k')];col.ink=get('--ink');col.soft=get('--soft')}
 function poly(p){cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.closePath();cx.fill()}
 function drawCube(c,big=1){
- const s=size(c.m)*big,h=s/2,e=s*.15,g=s*.035,f=s-e,a=.4,z=.64,t=.05,[face,side,ink]=c.bad&&performance.now()-c.bad<900?['#d3202a','#8d161d','#fff']:col[c.m.k];
+ const s=size(c.m)*big,h=s/2,e=s*.15,g=s*.035,f=s-e,a=.4,z=.64,t=.05,[face,side,ink]=c.bad&&performance.now()-c.bad<900?['#d3202a','#8d161d','#fff']:col[S.help?c.m.k:'X'];
  cx.save();cx.globalAlpha=kind&&kind!==c.m.k?.22:1;cx.translate(Math.max(s*.5,Math.min(W-s*.5,c.b.position.x)),Math.min(H-s*.5,c.b.position.y));if(big===1)cx.rotate(c.b.angle);
  cx.fillStyle=side;
  poly([[-h,-h+e-g],[-h+e-g,-h],[h-g,-h],[h-e,-h+e-g]]);
@@ -363,24 +365,29 @@ cv.addEventListener('pointermove',e=>{const p=at(e);
  if(held&&Math.hypot(p.x-held.x,p.y-held.y)>8){const {m,area}=held;held=null;active=area;unplace(m);const c=cubes.find(c=>c.m===m);if(!c)return;Body.setPosition(c.b,p);Body.setAngle(c.b,0);drag={c,...p,x0:p.x,y0:p.y,far:false}}
  if(!drag){hover=e.pointerType==='mouse'?pick(p)||null:null;cv.style.cursor=hover||under(e,'[data-m],.fh.on')?'grab':'default';return}
  drag.x=p.x;drag.y=p.y;cv.style.cursor='grabbing';
- if(!drag.far&&Math.hypot(p.x-drag.x0,p.y-drag.y0)>8){drag.far=true;const m=drag.c.m;if(S.help)document.querySelectorAll('[data-box]').forEach(el=>{const a=S.areas[+el.parentNode.dataset.i];el.classList.toggle('hot',!!a&&!!find(m.name,a)&&okBox(find(m.name,a),el.dataset.box))})}});
+ if(!drag.far&&Math.hypot(p.x-drag.x0,p.y-drag.y0)>8){drag.far=true;const m=drag.c.m;if(S.help>1)document.querySelectorAll('[data-box]').forEach(el=>{const a=S.areas[+el.parentNode.dataset.i];el.classList.toggle('hot',!!a&&!!find(m.name,a)&&okBox(find(m.name,a),el.dataset.box))})}});
 cv.addEventListener('pointerup',e=>{const d=drag,h=held;drag=held=null;cv.style.cursor='grab';
  document.querySelectorAll('.hot').forEach(x=>x.classList.remove('hot'));
  if(h){active=h.area;return tap(h.m)}if(!d)return;const m=d.c.m;if(!d.far)return tap(m);
  const col=under(e,'.col');if(!col)return;const a=S.areas[+col.dataset.i],box=under(e,'[data-box]')||(under(e,'.fh')??null),k=box?.dataset.box;
  /* a metric shared by two focuses can be dropped in either one, where it may play a different role */
  const mine=a&&find(m.name,a);
+ if(mine&&!k&&S.help<2){sel=mine;S.draft=review=null;note='Drop it in one of the boxes below the title.';pane();return}
  if(mine&&(!k||okBox(mine,k))){active=a;place(mine,k||mine.k);return}
- /* wrong box: flash it red, turn the block red and let it fall back to its lane */
- sel=m;S.draft=review=null;const one=mine&&KINDS[mine.k].one.toLowerCase();
- note=!a?'Pick a focus for this column first.':!mine?`Wrong focus: put ${m.name} under ${m.area}.`:`${m.name} is a ${one} for ${a.toLowerCase()}, so it goes in a ${one} box.`;
- if(!S.help&&a)note='Not quite. Try another box, or turn on hints.';pane();
- (box?[box]:[...col.children]).forEach(x=>{x.classList.add('bad');x.addEventListener('animationend',()=>x.classList.remove('bad'),{once:true})});
- d.c.bad=performance.now();Body.setVelocity(d.c.b,{x:(Math.random()-.5)*5,y:-3});Body.setAngularVelocity(d.c.b,(Math.random()-.5)*.25)});
+ reject(m,a,k,box?[box]:[...col.children],d.c)});
+/* wrong box: flash it red, turn the block red and let it fall back to its lane */
+function reject(m,a,k,boxes,c){
+ sel=m;S.draft=review=null;const mine=a&&find(m.name,a),one=mine&&KINDS[mine.k].one.toLowerCase();
+ note=!a?'Pick a focus for this column first.':S.help<2?'Not quite. Try another box, or choose more hints.':!mine?`Wrong focus: put ${m.name} under ${m.area}.`:`${m.name} is a ${one} for ${a.toLowerCase()}, so it goes in a ${one} box.`;pane();
+ boxes.forEach(x=>{x.classList.add('bad');x.addEventListener('animationend',()=>x.classList.remove('bad'),{once:true})});
+ if(c){c.bad=performance.now();Body.setVelocity(c.b,{x:(Math.random()-.5)*5,y:-3});Body.setAngularVelocity(c.b,(Math.random()-.5)*.25)}
+}
+function guess(k){if(okBox(sel,k)){place(sel,k);return}
+ reject(sel,sel.area,k,[...document.querySelectorAll(`.col[data-i="${S.areas.indexOf(sel.area)}"] [data-box="${k}"]`)],cubes.find(c=>c.m===sel))}
 cv.addEventListener('pointerleave',()=>hover=null);
 cv.addEventListener('pointercancel',()=>{drag=held=null});
 function place(m,k=m.k){active=m.area;const p=plan(active);for(const x in KINDS)p[x]=p[x].filter(n=>n!==m.name);if(p[k].length>=CAP[k])p[k].shift();p[k].push(m.name);
- sel=m;S.draft=null;review=missing(active).length?null:active;update()}
+ sel=m;S.draft=null;review=missing(active).length?null:active;if(S.help<2)note='That’s right.';update()}
 function unplace(m){const p=plan(m.area);for(const x in KINDS)p[x]=p[x].filter(n=>n!==m.name);sel=m;active=m.area;review=null;update()}
 const move=k=>{const a=shown(),i=a.indexOf(sel);if(!a.length)return;sel=a[i<0?0:(i+k+a.length)%a.length];S.draft=review=null;focusOn()};
 cv.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();move(k)}});
@@ -419,7 +426,7 @@ function reviewHTML(a){
 /* ---------- right pane ---------- */
 const other=m=>{const x=BASE.filter(o=>o.name===m.name&&o.area!==m.area);return x.length&&!m.own&&m.k!=='S'?`<p>Also used in ${x.map(o=>`${o.area.toLowerCase()} (${KINDS[o.k].one.toLowerCase()})`).join(', ')}.</p>`:''};
 function pane(){
- const m=sel,b=$('body');if(review&&!S.areas.includes(review))review=null;$('pane').className=S.draft||review||!m?'O':m.k;
+ const m=sel,b=$('body');if(review&&!S.areas.includes(review))review=null;const known=m&&(S.help>1||placed(m));$('pane').className=S.draft||review||!m?'O':known||S.help?m.k:'X';
  if(S.draft){const d=S.draft,opt=(v,t,c)=>`<option value="${v}" ${v===c?'selected':''}>${t}</option>`;
   b.innerHTML=`<h2>Add yours</h2><form id="f"><label>Metric name<input id="f-name" required maxlength="28" autocomplete="off" value="${esc(d.name)}"></label>
   <label>Focus area<select id="f-area">${(S.areas.length?S.areas:NAMES).map(a=>opt(a,a,d.area)).join('')}</select></label>
@@ -428,11 +435,11 @@ function pane(){
   <label>How would you define it?<textarea id="f-def" required maxlength="220" rows="3">${esc(d.def)}</textarea></label>
   <div class="row act"><button>Drop it in</button><button type="button" id="cancel">Cancel</button></div></form>`}
  else if(review)b.innerHTML=reviewHTML(review);
- else if(!m)b.innerHTML=`<h2>Pick up to three</h2><p>Choose a focus from the buttons at the top, and its metrics will drop in.</p><p>Then build your plan: drag in one north star, up to two drivers and up to two guardrails for each focus, plus one or two segments to split by. You’ll get a review once a focus has one of each.</p>`;
- else b.innerHTML=`${note?`<p role="alert"><b>${esc(note)}</b></p>`:''}<p><b>${KINDS[m.k].one}</b> for ${m.area.toLowerCase()}</p><h2>${esc(m.name)}</h2>${level(m)?`<p class="tag">${dot(m)}${LEVEL[level(m)]}</p>`:''}${S.who&&m.k!=='S'?`<p class="own"><b>${esc(m.who||'No owner yet')}</b> owns this.${m.others?` ${esc(m.others)} should follow it too.`:''}</p>`:''}<p>${esc(m.def)}</p>${m.how?`<p class="how">${esc(m.how)}</p>`:''}${m.why?`<p>${esc(m.why)}</p>`:''}${m.tip?`<p><b>Measuring it:</b> ${esc(m.tip)}</p>`:''}${m.also?`<p>You can also use it as a ${KINDS[m.also].one.toLowerCase()}.</p>`:''}${other(m)}<div class="row act"><button id="put" >${placed(m)?'Remove':'Add to plan'}</button><button id="prev" aria-label="Previous metric">Back</button><button id="next">Next</button></div>`;
+ else if(!m)b.innerHTML=`<h2>Pick up to three</h2><p>Choose a focus from the buttons at the top, and its metrics will drop in.</p><p>Click a block to read what it means, then work out which box it belongs in: one north star, up to two drivers and up to two guardrails and one or two segments for each focus. You’ll get a review once a focus has one of each.</p>`;
+ else b.innerHTML=`${note?`<p role="alert"><b>${esc(note)}</b></p>`:''}${known?`<p><b>${KINDS[boxOf(m)||m.k].one}</b> for ${m.area.toLowerCase()}</p>`:''}<h2>${esc(m.name)}</h2>${level(m)?`<p class="tag">${dot(m)}${LEVEL[level(m)]}</p>`:''}${S.who&&m.k!=='S'?`<p class="own"><b>${esc(m.who||'No owner yet')}</b> owns this.${m.others?` ${esc(m.others)} should follow it too.`:''}</p>`:''}<p>${esc(m.def)}</p>${m.how?`<p class="how">${esc(m.how)}</p>`:''}${m.why?`<p>${esc(m.why)}</p>`:''}${m.tip?`<p><b>Measuring it:</b> ${esc(m.tip)}</p>`:''}${known?(m.also?`<p>It can be a ${KINDS[m.k].one.toLowerCase()} or a ${KINDS[m.also].one.toLowerCase()} here.</p>`:'')+other(m):''}${known?'':`<p><b>Where does it go?</b></p><div class="row act">${Object.entries(KINDS).map(([k,v])=>`<button data-guess="${k}">${v.one}</button>`).join('')}</div>`}<div class="row act">${known?`<button id="put">${placed(m)?'Remove':'Add to plan'}</button>`:''}<button id="prev" aria-label="Previous metric">Back</button><button id="next">Next</button></div>`;
  note='';$('pane').scrollTop=0;
 }
-$('pane').addEventListener('click',e=>{const id=e.target.id;if(id==='put'){placed(sel)?unplace(sel):place(sel);$('put')?.focus({preventScroll:true});return}if(id==='next'||id==='prev'){move(id==='next'?1:-1);$(id).focus({preventScroll:true})}else if(id==='cancel'){S.draft=null;pane()}});
+$('pane').addEventListener('click',e=>{const id=e.target.id,g=e.target.dataset.guess;if(g)return guess(g);if(id==='put'){placed(sel)?unplace(sel):place(sel);$('put')?.focus({preventScroll:true});return}if(id==='next'||id==='prev'){move(id==='next'?1:-1);$(id).focus({preventScroll:true})}else if(id==='cancel'){S.draft=null;pane()}});
 $('pane').addEventListener('input',()=>{$('f-name').setCustomValidity('');S.draft={who:$('f-who')?.value||'',name:$('f-name').value,area:$('f-area').value,k:$('f-k').value,def:$('f-def').value}});
 $('pane').addEventListener('submit',e=>{e.preventDefault();const k=$('f-k').value,m={own:true,area:$('f-area').value,who:$('f-who')?.value||'',k,name:$('f-name').value.trim(),def:$('f-def').value.trim()};if(!m.name||!m.def)return;
  if(find(m.name,m.area)){$('f-name').setCustomValidity('That name is already used in this focus.');$('f-name').reportValidity();return}
@@ -443,7 +450,7 @@ function toggle(a){
  const on=S.areas.includes(a);if(!on&&S.areas.length>=MAX)return;
  S.areas=on?S.areas.filter(x=>x!==a):[...S.areas,a];
  review=null;
- if(!on)sel=BASE.find(m=>m.area===a);else if(!shown().includes(sel))sel=S.areas.length?shown()[0]:null;
+ if(!on)sel=shown().find(m=>m.area===a);else if(!shown().includes(sel))sel=S.areas.length?shown()[0]:null;
  active=on?sel?.area||null:a;
  S.draft=null;update();
 }
@@ -455,22 +462,22 @@ function board(){
 function bars(){
  document.querySelectorAll('#areas button').forEach(b=>{const on=S.areas.includes(b.dataset.area);b.setAttribute('aria-pressed',on);b.disabled=!on&&S.areas.length>=MAX});
  document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
- $('tohelp').textContent=S.help?'Turn off hints':'Turn on hints';$('tohelp').setAttribute('aria-pressed',S.help);
- $('towho').setAttribute('aria-pressed',S.who);$('towho').textContent=S.who?'Hide stakeholders':'Show stakeholders';
+ $('tohelp').value=S.help;document.body.dataset.help=S.help;
+ $('towho').setAttribute('aria-pressed',S.who);
 }
 function update(){bars();board();pane();sync()}
 $('areas').innerHTML=NAMES.map(a=>`<button data-area="${a}" id="area-${a}" aria-pressed="false">${a}</button>`).join('');
 $('areas').onclick=e=>{const a=e.target.dataset.area;if(a)toggle(a)};
 $('kinds').innerHTML=Object.entries(KINDS).map(([k,v])=>`<button class="${k}" id="kind-${k}" data-k="${k}" aria-pressed="false"><b>${v.many}</b><span>${v.def}</span></button>`).join('');
-$('kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;kind=kind===k?null:k;bars();
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(!b||!S.help)return;const k=b.dataset.k;kind=kind===k?null:k;bars();
  if(kind&&!still)for(const c of cubes)if(c.m.k===k){Body.setVelocity(c.b,{x:(Math.random()-.5)*6,y:-9-Math.random()*5});Body.setAngularVelocity(c.b,(Math.random()-.5)*.25)}};
-$('tohelp').onclick=()=>{S.help=!S.help;bars()};
+$('tohelp').onchange=e=>{S.help=+e.target.value;if(!S.help)kind=null;bars();pane()};
 $('towho').onclick=()=>{S.who=!S.who;update()};
 $('toadd').onclick=()=>{S.draft={name:'',area:S.areas.at(-1)||NAMES[0],k:'D',def:''};pane();$('f-name').focus()};
 
 /* ---------- boot ---------- */
 function boot(d){
- if(d?.own)S={...S,own:d.own.filter(m=>NAMES.includes(m.area)),help:!!d.help,who:!!d.who,plan:d.plan||{},draft:d.draft?.area?d.draft:null,areas:(d.areas||[d.area]).filter(a=>NAMES.includes(a)).slice(0,MAX)};
+ if(d?.own)S={...S,own:d.own.filter(m=>NAMES.includes(m.area)),help:d.help===true?2:+(d.help??1),who:!!d.who,plan:d.plan||{},draft:d.draft?.area?d.draft:null,areas:(d.areas||[d.area]).filter(a=>NAMES.includes(a)).slice(0,MAX)};
  if(S.areas.length){sel=shown()[0];active=S.areas[0]}
  colours();board();resize();update();
  const ro=new ResizeObserver(resize);ro.observe($('stage'));
