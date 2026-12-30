@@ -212,14 +212,35 @@ function card(){
  <g fill="#fff"><rect x="18" y="18" width="156" height="42" rx="12"/><rect x="18" y="172" width="196" height="62" rx="12"/></g><g fill="#3b1733" font-family="Caprasimo,Georgia,serif"><text x="31" y="47" font-size="23">Dad Bucks</text><text x="31" y="203" font-size="${S.name.length>11?17:25}">${esc(S.name)}</text></g><text x="31" y="223" fill="#75526c" font-size="13" font-weight="700" font-family="Nunito,sans-serif">My money card</text>
  <g transform="translate(26 88)"><rect width="54" height="42" rx="8" fill="#ffe48a" stroke="#3b1733" stroke-width="2"/><path d="M1 15h17v12H1M53 15H36v12h17M18 1v40M36 1v40" fill="none" stroke="#3b1733" stroke-width="1.500"/></g>
  ${S.look.st.map((n,i)=>`<g transform="translate(${SPOT[i][0]} ${SPOT[i][1]}) rotate(${SPOT[i][2]} 24 24) scale(1.150)">${art(n)}</g>`).join('')}</svg>`}
-/* sample boards stand in for a real Pinterest connection, which needs a server and Pinterest's approval */
+/* sample boards: used in the preview copy, or when Pinterest won't share an account's boards */
 const BOARDS={
  Journaling:['star','#c5e2f8',[['Striped notebook','Stationery'],['Sticker sheets','Stationery'],['Washi tape set','Stationery']]],
  Baking:['toast','#fff0b8',[['Cookie cutters','Other'],['Mini whisk and bowl','Other'],['Recipe notebook','Stationery']]],
  Outfits:['bow','#ffd3e2',[['Canvas tote bag','Clothes'],['Hair bows','Clothes'],['Knit sweater','Clothes']]],
  'My room':['flower','#e3d6fb',[['Pressed flower frame','Art'],['Small plush toy','Toys'],['String lights','Other']]]};
 const boards=()=>(S.boards||[]).filter(b=>BOARDS[b]);
-const ideas=()=>boards().length?`<section><div class="split"><h2>Ideas from my boards</h2></div><p class="soft">Sample boards for now. Pick something you like, then find out what it really costs.</p>${boards().map(b=>`<h3>From your “${esc(b)}” board</h3><div class="tiles">${BOARDS[b][2].map(([n],i)=>`<button style="--c:${BOARDS[b][1]}" data-do="idea" data-b="${b}" data-i="${i}">${sticker(BOARDS[b][0],56)}<span>${n}</span></button>`).join('')}</div>`).join('')}<div class="row"><button class="alt" data-do="connect">Choose other boards</button><button class="alt" data-do="unlink">Disconnect</button></div></section>`
+/* the real connection. The sign-in lasts an hour in this tab; boards and pins stay in memory and are never saved */
+const LIVE=location.hostname==='devanshimittal.com',PSRV='https://dad-bucks.daddybucks47.workers.dev',PKEY=KEY+'pinterest';
+let PS='',BD=[],MY=[],turn=0;try{PS=sessionStorage.getItem(PKEY)||''}catch{}
+const savePS=v=>{PS=v;try{v?sessionStorage.setItem(PKEY,v):sessionStorage.removeItem(PKEY)}catch{}},dropP=()=>{savePS('');BD=[];MY=[];turn++};
+const tell=m=>{undo=null;clearTimeout(tt);$('toast').innerHTML=`<span>${esc(m)}</span>`;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,9000)};
+async function ask(path){try{return await(await fetch(PSRV+path,{headers:{Authorization:'Bearer '+PS}})).json()}catch{return{error:'offline'}}}
+const askParent=m=>show(`<div class="stack"><h2 id="dt">Ask a parent first</h2>${m?`<p><b>${m}</b></p>`:''}<p>Next, you’ll sign in on Pinterest’s own page. Dad Bucks can only read your boards and Pins. It can’t post, follow or message anyone, and it doesn’t save your boards.</p></div><form id="okf"><div class="pick" style="grid-template-columns:1fr"><label><input type="checkbox" id="ok-age" required>I’m 13 or older</label><label><input type="checkbox" id="ok-par" required>My parent or guardian says it’s OK</label></div>${PIN?'<label>Parent’s PIN<input id="ok-pin" type="password" inputmode="numeric" maxlength="4" required autocomplete="off"></label>':''}<p class="fine"><a style="color:inherit" href="/dad-bucks/privacy/" target="_blank" rel="noopener">Read the privacy policy</a></p><div class="row"><button>Go to Pinterest</button><button type="button" class="alt" data-do="samples">Use sample boards</button>${cancel}</div></form>`);
+const pinNo=e=>{if(e==='sign-in-again'){dropP();draw();return askParent('Your Pinterest sign-in has ended. Please sign in again.')}
+ const [h,p]=e==='needs-approval'?['Pinterest won’t share these Pins yet','Pinterest hasn’t given Dad Bucks permission to read Pins from this kind of account. You can use sample boards for now.']:e==='empty'?['We didn’t find any ideas there','Those boards have no Pins with names we can read. Try other boards.']:e==='none'?['We didn’t find any boards','Make a board on Pinterest first. Secret boards don’t show up here.']:['Pinterest isn’t answering','Wait a minute, then try again.'];
+ show(`<div class="stack"><h2 id="dt">${h}</h2><p>${p}</p></div><div class="row">${e==='needs-approval'?'':'<button data-do="connect">Try again</button>'}<button class="alt" data-do="samples">Use sample boards</button><button class="alt" data-do="unlink">Disconnect</button></div>`)};
+const wait_=m=>{show(`<h2 id="dt">${m}</h2><p>This takes a few seconds.</p><div class="row">${cancel}</div>`);return ++turn},gone=n=>n!==turn||!$('dlg').open;
+async function pickBoards(){const n=wait_('Getting your boards'),d=await ask('/boards');if(gone(n))return;if(!d.boards)return pinNo(d.error);if(!d.boards.length)return pinNo('none');BD=d.boards;
+ show(`<div class="stack"><h2 id="dt">Which boards can we use?</h2><p>Pick up to four. Secret boards don’t show up here.</p></div><form id="realf"><div class="pick" style="grid-template-columns:1fr">${BD.map((b,i)=>`<label><input type="checkbox" id="r-${i}" value="${i}" ${MY.some(m=>m.id===b.id)?'checked':''}>${sticker('heart',36)}<span style="min-width:0;overflow-wrap:anywhere">${esc(b.name)}</span></label>`).join('')}</div><div class="row"><button>Get ideas</button>${cancel}</div></form>`)}
+/* back from Pinterest: take the sign-in out of the address bar straight away */
+function returned(){const m=/^#pinterest(?:=([\w.-]+)|-(error|cancelled))$/.exec(location.hash);if(!m)return false;history.replaceState(null,'',location.pathname+(S.ready?'#wishes':''));draw();
+ let t=0;try{t=+localStorage.getItem(PKEY+'ask');localStorage.removeItem(PKEY+'ask')}catch{}
+ if(m[2]==='cancelled')tell('You didn’t connect Pinterest. That’s fine.');else if(m[2])askParent('That sign-in didn’t work. Please try again.');else if(!LIVE||Date.now()-t>9e5)askParent('Please start the sign-in from here.');else{dropP();savePS(m[1]);pickBoards()}
+ return true}
+const TINT=['#ffd3e2','#c5e2f8','#fff0b8','#e3d6fb'];
+const ideas=()=>MY.length?`<section><h2>Ideas from my Pinterest boards</h2><p class="soft">Pick something you like, then find out what it really costs.</p>${MY.map((b,j)=>`<h3>From your “${esc(b.name)}” board</h3><div class="tiles">${b.pins.slice(0,9).map((p,i)=>`<button style="--c:${TINT[j%4]}" data-do="idea" data-r="${j}" data-i="${i}">${sticker(['heart','star','bow','flower'][j%4],56)}<span style="overflow-wrap:anywhere">${esc(p.title.length>60?p.title.slice(0,58)+'…':p.title)}</span></button>`).join('')}</div>`).join('')}<div class="row"><button class="alt" data-do="connect">Choose other boards</button><button class="alt" data-do="unlink">Disconnect</button></div></section>`
+ :PS?`<section><h2>Need some ideas?</h2><div class="notice"><div class="lead">${sticker('heart',52)}<div><h3>Pinterest is connected</h3><p>We don’t save your boards, so pick them again when you want ideas.</p></div></div><div class="row"><button data-do="connect">Pick my boards</button><button class="alt" data-do="unlink">Disconnect</button></div></div></section>`
+ :boards().length?`<section><div class="split"><h2>Ideas from sample boards</h2></div><p class="soft">These aren’t your own boards. Pick something you like, then find out what it really costs.</p>${boards().map(b=>`<h3>From your “${esc(b)}” board</h3><div class="tiles">${BOARDS[b][2].map(([n],i)=>`<button style="--c:${BOARDS[b][1]}" data-do="idea" data-b="${b}" data-i="${i}">${sticker(BOARDS[b][0],56)}<span>${n}</span></button>`).join('')}</div>`).join('')}<div class="row"><button class="alt" data-do="${LIVE?'connect">Connect my Pinterest':'connect">Choose other boards'}</button><button class="alt" data-do="unlink">Remove sample boards</button></div></section>`
  :`<section><h2>Need some ideas?</h2><div class="notice"><div class="lead">${sticker('heart',52)}<div><h3>Use your Pinterest boards</h3><p>Pick the boards you want to share, and get wish list ideas from them.</p></div></div><button data-do="connect">Connect Pinterest</button></div></section>`;
 function decorate(){show(`<h2 id="dt">Make it yours</h2>${card()}<div class="stack"><h3>Pattern</h3><div class="opts">${mine(SKIN).map(([k,v])=>`<button data-do="skin" data-k="${k}" aria-pressed="${S.look.skin===k}">${v[0]}</button>`).join('')}</div><h3>Stickers, up to six</h3><div class="opts">${mine(STICK).map(([k,v])=>`<button data-do="stick" data-k="${k}" aria-label="Add ${v[0]}">${sticker(k,38)}</button>`).join('')}</div></div><div class="row"><button data-do="close">Done</button><button class="alt" data-do="peel" ${S.look.st.length?'':'disabled'}>Peel off the last one</button></div>`)}
 const relook=f=>{f();store();draw();decorate()};
@@ -264,9 +285,10 @@ const DO={
  who(d){$('a-who').value=d.w;$('a-who').setCustomValidity('');$('a-n').focus()},setup:()=>{S.boards=[];setup()},
  gotit:()=>act(`${usd(S.pocket)} added`,()=>{tx('Pocket money',S.pocket,{src:'Pocket money'});S.payday=month(S.payday);star('pocket',5)}),notyet:()=>act('We’ll ask again in 3 days',()=>{S.payday=now()+3*DAY}),
  decorate,skin:d=>relook(()=>S.look.skin=d.k),stick:d=>relook(()=>{if(S.look.st.length<6)S.look.st.push(d.k)}),peel:()=>relook(()=>S.look.st.pop()),
- idea(d){const [n,c]=BOARDS[d.b][2][d.i];itemForm('Add a wish','Add it','wishf');$('i-name').value=n;$('i-cat').value=c;$('i-price').focus()},
- connect:()=>show(`<div class="stack"><h2 id="dt">Which boards can we use?</h2><p>Dad Bucks would only look at the boards you pick. It can’t post, follow or message anyone.</p></div><form id="linkf"><div class="pick">${Object.keys(BOARDS).map((b,i)=>`<label><input type="checkbox" id="b-${i}" value="${b}" ${boards().includes(b)?'checked':''}>${sticker(BOARDS[b][0],36)}${b}</label>`).join('')}</div><p class="fine">This is a trial with sample boards. It doesn’t connect to Pinterest yet.</p><div class="row"><button>Get ideas</button>${cancel}</div></form>`),
- unlink:()=>act('Boards disconnected',()=>{S.boards=[]}),
+ idea(d){const p=d.r&&MY[d.r].pins[d.i],[n,c]=p?[p.title.slice(0,40).trim(),'Other']:BOARDS[d.b][2][d.i];itemForm('Add a wish','Add it','wishf');$('i-name').value=n;$('i-cat').value=c;if(p&&/^\d+$/.test(p.id))$('dt').insertAdjacentHTML('afterend',`<p><a href="https://www.pinterest.com/pin/${p.id}/" target="_blank" rel="noopener">See this Pin on Pinterest</a></p>`);$('i-price').focus()},
+ connect:()=>LIVE?PS?pickBoards():askParent():DO.samples(),
+ samples:()=>show(`<div class="stack"><h2 id="dt">Pick some sample boards</h2><p>These are made-up boards, so you can see how ideas work.</p></div><form id="linkf"><div class="pick">${Object.keys(BOARDS).map((b,i)=>`<label><input type="checkbox" id="b-${i}" value="${b}" ${boards().includes(b)?'checked':''}>${sticker(BOARDS[b][0],36)}${b}</label>`).join('')}</div><div class="row"><button>Get ideas</button>${cancel}</div></form>`),
+ unlink:()=>PS?(dropP(),close(),draw(),tell('Disconnected. You can also remove Dad Bucks in your Pinterest settings.')):act('Boards disconnected',()=>{S.boards=[]}),
  close,span(d){recent=!!d.v;draw()},
  rate:d=>act('Thanks. That’s saved for next time',()=>{byId(S.tx,d.id).rate=d.r;star('',5)}),
  spend:()=>itemForm('What do you want to buy?','Think about it','buyf'),wish:()=>itemForm('Add a wish','Add it','wishf'),goal:()=>itemForm('What are you saving for?','Set my goal','goalf'),
@@ -278,7 +300,7 @@ const DO={
  goalbuy(){const g=S.goal;act(`You saved up and bought it: ${g.name}`,()=>{tx(g.name,-g.price,{cat:'Other',rate:null});S.goal=null})},
  skip:()=>act('Skipped ahead one week',()=>{S.skip+=7}),
  reset:()=>act('This is a sample account',()=>{S=sample();location.hash='money'}),
- fresh:()=>act('Starting over',()=>{setPin('');S=blank();location.hash='money'})
+ fresh:()=>act('Starting over',()=>{setPin('');dropP();S=blank();location.hash='money'})
 };
 const logCount=()=>{S.counts.push({t:now(),app:pick.app,real:pick.real});star('count',5)};
 const FORM={
@@ -290,6 +312,11 @@ const FORM={
  fixf(){const n=money('x-n'),x=pick;if(!n)return;const diff=(x.cat?-n:n)-x.amt;if(!diff)return bad('x-n','That’s the same amount');act('Fixed',()=>{const o=byId(S.tx,x.id);o.ok='f';tx(`Correction: ${o.what}`,diff,{fix:true,...(o.cat?{cat:o.cat}:{src:o.src})})})},
  perkf(){const x={name:$('k-n').value.trim(),cost:Math.round(+$('k-c').value)};if(x.name)act('Added',()=>S.perks.push(x))},
  linkf(){const b=[...document.querySelectorAll('.pick input:checked')].map(x=>x.value);if(!b.length)return bad('b-0','Pick at least one board');S.ready?act('Here are some ideas',()=>{S.boards=b}):(S.boards=b,setup())},
+ okf(){if(PIN&&$('ok-pin').value!==PIN)return bad('ok-pin','That’s not the right PIN');try{localStorage.setItem(PKEY+'ask',Date.now())}catch{}location.href=PSRV+'/login'},
+ async realf(){const b=[...document.querySelectorAll('.pick input:checked')].map(x=>BD[x.value]);if(!b.length)return bad('r-0','Pick at least one board');if(b.length>4)return bad('r-0','Pick up to four boards');
+  const n=wait_('Finding ideas'),l=await Promise.all(b.map(async x=>({...x,...await ask('/pins?board='+x.id)})));if(gone(n))return;
+  const good=l.filter(x=>x.pins?.length),e=l.find(x=>x.error);if(!good.length)return pinNo(e?e.error:'empty');
+  MY=good;if(S.ready){close();location.hash='wishes';draw();tell(good.length<l.length?'Here are some ideas. Some boards had nothing we could read.':'Here are some ideas')}else setup()},
  setupf(){const n=$('u-name').value.trim(),h=cents($('u-have').value),p=cents($('u-pocket').value),b=S.boards;act(`Welcome, ${n}`,()=>{S=blank({ready:true,name:n,boards:b,pocket:p});if(h)tx('Money I already had',h,{src:'Already had'})})},
  addf(){const n=money('a-n'),w=$('a-who').value.trim();if(n)act(`${usd(n)} added`,()=>tx(/^(pocket money|i earned it)$/i.test(w)?w:`Money from ${w}`,n,{src:w}))},
  buyf(){const n=money('i-price');if(n)think({name:$('i-name').value.trim(),price:n,cat:$('i-cat').value})},
@@ -307,13 +334,13 @@ const page=()=>PAGES[location.hash.slice(1)]?location.hash.slice(1):'money';
 function draw(){
  const p=page();document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.querySelector('nav').hidden=!S.ready;$('hero').hidden=S.ready&&p!=='money';
- if(!S.ready){const c=S;S={...sample(),name:'Your name'};const art=card();S=c;$('hero').innerHTML=`<div class="w"><div class="stack"><div class="lead">${dad('hi',118)}<h1 style="font-size:clamp(29px,4vw,42px)">Your money, and you’re in charge of it</h1></div><p>Turn the things you save on Pinterest into a wish list, count what you have, and work out what’s really paisa vasool.</p><div class="row"><button data-do="connect">Continue with Pinterest</button><button class="alt" data-do="setup">Start without it</button></div><p class="fine">Trial version: it uses sample boards and doesn’t connect to Pinterest yet.</p></div>${art}</div>`;
+ if(!S.ready){const c=S;S={...sample(),name:'Your name'};const art=card();S=c;$('hero').innerHTML=`<div class="w"><div class="stack"><div class="lead">${dad('hi',118)}<h1 style="font-size:clamp(29px,4vw,42px)">Your money, and you’re in charge of it</h1></div><p>Turn the things you save on Pinterest into a wish list, count what you have, and work out what’s really paisa vasool.</p><div class="row"><button data-do="connect">Continue with Pinterest</button><button class="alt" data-do="setup">Start without it</button></div><p class="fine">${LIVE?'For ages 13 and over. Ask a parent before you connect Pinterest.':'This preview uses sample boards. The real connection is on the website.'}</p></div>${art}</div>`;
  $('view').innerHTML=`<section><h2>How it works</h2><div class="list">${[['heart','Pick your boards','Get wish list ideas from what you already like.'],['star','Add your money','Pocket money, gifts, anything you earned. You type it in.'],['toast','Think, then buy','See what you’d have left before you decide.'],['bow','Show your parents','One page with what you have, what you bought and your plan.']].map(([k,a,b])=>`<div class="item"><div class="lead">${sticker(k,46)}<div><b>${a}</b><p>${b}</p></div></div></div>`).join('')}</div></section><div><button class="alt" data-do="reset">Look around a sample account</button></div>`;return}
  $('hero').innerHTML=`<div class="w"><div><h1 style="font-size:26px">Welcome back, ${esc(S.name)}</h1><p class="big">${usd(total())}</p><div class="row"><button data-do="add">Add money</button><button class="alt" data-do="spend">Buy something</button><button class="alt" data-do="wish">Add a wish</button><button class="alt" data-do="count">Count my cash</button><button class="alt" data-do="decorate">Decorate my card</button></div></div>${card()}</div>`;
  $('view').innerHTML=PAGES[p]()}
-addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(returned())return;draw();scrollTo(0,0)});
 function boot(d){let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
- S=o?.tx?{wear:{hat:'cap',eye:'round',top:'polo'},counts:[],sent:0,born:o.tx[0]?.t||Date.now(),...o}:blank();draw()}
+ S=o?.tx?{wear:{hat:'cap',eye:'round',top:'polo'},counts:[],sent:0,born:o.tx[0]?.t||Date.now(),...o}:blank();draw();returned()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
