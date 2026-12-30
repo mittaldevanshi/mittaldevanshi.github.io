@@ -313,7 +313,7 @@ const amzOf=t=>{t=String(t||'');const tidy=n=>n.replace(/[-_+]+/g,' ').replace(/
 /* anonymous visit counter. This phone works out which label fits and sends only that, at most once a day.
    No name, email, money or ID goes with it, and ns=1 asks GoatCounter not to tell visitors apart.
    Opening the site once with ?nocount switches it off in that browser */
-const visit=()=>{if(!S.ready)return 'start-page';if(isSample())return '';const day=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY},n=day(Date.now())-day(S.born);return n<1?'first-day':n<7?'back-in-week-1':n<14?'back-in-week-2':'back-after-2-weeks'};
+const visit=()=>{if(!S.ready)return 'start-page';if(isSample())return 'sample-account';const day=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY},n=day(Date.now())-day(S.born);return n<1?'first-day':n<7?'back-in-week-1':n<14?'back-in-week-2':'back-after-2-weeks'};
 function countVisit(){if(!LIVE)return;try{if(/[?&]nocount\b/.test(location.search))localStorage.setItem('skipgc','t');if(localStorage.getItem('skipgc')==='t'||navigator.globalPrivacyControl)return;
  const v=visit(),d=new Date().toDateString(),k=KEY+'visits';if(!v)return;let c=JSON.parse(localStorage.getItem(k)||'null');if(c?.d!==d)c={d,sent:[]};if(c.sent.includes(v))return;c.sent.push(v);localStorage.setItem(k,JSON.stringify(c));
  const u='https://devanshimittal.goatcounter.com/count?'+new URLSearchParams({p:'/dad-bucks/'+v,t:'Dad Bucks: '+v.replaceAll('-',' '),ns:1,rnd:Math.random().toString(36).slice(2,7)});if(!navigator.sendBeacon?.(u))new Image().src=u}catch{}}
